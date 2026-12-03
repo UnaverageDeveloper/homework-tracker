@@ -1,9 +1,26 @@
 // All comparisons are done on local calendar days (no time component).
-export function todayStr() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
-    d.getDate()
+function toLocalDateStr(date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(
+    date.getDate()
   ).padStart(2, "0")}`;
+}
+
+export function todayStr() {
+  return toLocalDateStr(new Date());
+}
+
+export function offsetDateStr(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return toLocalDateStr(d);
+}
+
+export function formatHeaderDate(date = new Date()) {
+  return date.toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "short",
+    day: "numeric",
+  });
 }
 
 export function isToday(dateStr) {

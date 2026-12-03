@@ -1,18 +1,54 @@
-// Bright, high-contrast subject tags
+// Pastel subject pills inspired by modern productivity apps
 export const SUBJECTS = [
-  { name: "Maths", chip: "bg-blue-100 text-blue-800 border-blue-300" },
-  { name: "Science", chip: "bg-emerald-100 text-emerald-800 border-emerald-300" },
-  { name: "English", chip: "bg-amber-100 text-amber-800 border-amber-300" },
-  { name: "History", chip: "bg-orange-100 text-orange-800 border-orange-300" },
-  { name: "Geography", chip: "bg-teal-100 text-teal-800 border-teal-300" },
-  { name: "Languages", chip: "bg-fuchsia-100 text-fuchsia-800 border-fuchsia-300" },
-  { name: "Computers", chip: "bg-indigo-100 text-indigo-800 border-indigo-300" },
-  { name: "Other", chip: "bg-slate-200 text-slate-800 border-slate-400" },
+  {
+    name: "Maths",
+    chip: "bg-blue-50 text-blue-700 border-blue-200/80",
+    dot: "bg-blue-500",
+  },
+  {
+    name: "Science",
+    chip: "bg-emerald-50 text-emerald-700 border-emerald-200/80",
+    dot: "bg-emerald-500",
+  },
+  {
+    name: "English",
+    chip: "bg-amber-50 text-amber-700 border-amber-200/80",
+    dot: "bg-amber-500",
+  },
+  {
+    name: "History",
+    chip: "bg-orange-50 text-orange-700 border-orange-200/80",
+    dot: "bg-orange-500",
+  },
+  {
+    name: "Geography",
+    chip: "bg-teal-50 text-teal-700 border-teal-200/80",
+    dot: "bg-teal-500",
+  },
+  {
+    name: "Languages",
+    chip: "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200/80",
+    dot: "bg-fuchsia-500",
+  },
+  {
+    name: "Computers",
+    chip: "bg-indigo-50 text-indigo-700 border-indigo-200/80",
+    dot: "bg-indigo-500",
+  },
+  {
+    name: "Other",
+    chip: "bg-slate-100 text-slate-600 border-slate-200/80",
+    dot: "bg-slate-400",
+  },
 ];
 
+const DEFAULT_SUBJECT = SUBJECTS[SUBJECTS.length - 1];
+
+export function subjectMeta(name) {
+  if (name === "Math") return SUBJECTS[0];
+  return SUBJECTS.find((s) => s.name === name) ?? DEFAULT_SUBJECT;
+}
+
 export function subjectChip(name) {
-  return (
-    SUBJECTS.find((s) => s.name === name)?.chip ??
-    "bg-slate-200 text-slate-800 border-slate-400"
-  );
+  return subjectMeta(name).chip;
 }

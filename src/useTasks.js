@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
+import { offsetDateStr } from "./dates.js";
 
 const STORAGE_KEY = "homework-tracker.tasks.v1";
+
+function makeId() {
+  return crypto.randomUUID ? crypto.randomUUID() : String(Math.random());
+}
 
 function load() {
   try {
@@ -35,7 +40,7 @@ export function useTasks() {
   const addTask = (title, subject, dueDate) =>
     setTasks((prev) => [
       {
-        id: crypto.randomUUID ? crypto.randomUUID() : String(Math.random()),
+        id: makeId(),
         title: title.trim(),
         subject,
         dueDate,
@@ -55,5 +60,52 @@ export function useTasks() {
   const clearCompleted = () =>
     setTasks((prev) => prev.filter((t) => !t.completed));
 
-  return { tasks, addTask, toggleTask, deleteTask, clearCompleted };
+  const loadSampleTasks = () => {
+    const now = Date.now();
+    const samples = [
+      {
+        id: makeId(),
+        title: "Lab report: Osmosis experiment",
+        subject: "Science",
+        dueDate: offsetDateStr(-2),
+        completed: false,
+        createdAt: now - 4000,
+      },
+      {
+        id: makeId(),
+        title: "Chapter 5 quadratic equations",
+        subject: "Maths",
+        dueDate: offsetDateStr(0),
+        completed: false,
+        createdAt: now - 1000,
+      },
+      {
+        id: makeId(),
+        title: "Read Macbeth Act II & annotate",
+        subject: "English",
+        dueDate: offsetDateStr(0),
+        completed: false,
+        createdAt: now - 2000,
+      },
+      {
+        id: makeId(),
+        title: "Industrial Revolution essay outline",
+        subject: "History",
+        dueDate: offsetDateStr(2),
+        completed: false,
+        createdAt: now - 3000,
+      },
+      {
+        id: makeId(),
+        title: "Python loops & lists worksheet",
+        subject: "Computers",
+        dueDate: offsetDateStr(5),
+        completed: false,
+        createdAt: now - 5000,
+      },
+    ];
+    setTasks((prev) => (prev.length === 0 ? samples : prev));
+  };
+
+  return { tasks, addTask, toggleTask, deleteTask, clearCompleted, loadSampleTasks };
 }
