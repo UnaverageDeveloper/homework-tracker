@@ -1,112 +1,114 @@
 @import "tailwindcss";
 
 @theme {
-  /* StudyFlow Semantic Color Tokens (Light / Paper default) */
-  --color-accent: #F59E0B;
-  --color-on-accent: #1C1917;
+  /* TechGeeks Hardware Zine Brand Tokens */
+  --color-tg-lime: #CEFF00;
+  --color-tg-blue: #1801C5;
+  --color-tg-cyan: #45FFEF;
+  --color-tg-hot: #F8286A;
+  --color-tg-orange: #FF861C;
 
-  --color-subject-math: #DBEAFE;
-  --color-on-subject-math: #1E40AF;
-  --color-subject-science: #DCFCE7;
-  --color-on-subject-science: #166534;
-  --color-subject-english: #F3E8FF;
-  --color-on-subject-english: #6B21A8;
-  --color-subject-history: #FFEDD5;
-  --color-on-subject-history: #9A3412;
-  --color-subject-geo: #CCFBF1;
-  --color-on-subject-geo: #115E59;
-  --color-subject-lang: #FCE7F3;
+  --color-accent: #CEFF00;
+  --color-on-accent: #0A0A0A;
+
+  --color-subject-math: #E5E8FF;
+  --color-on-subject-math: #1801C5;
+  --color-subject-science: #CEFF00;
+  --color-on-subject-science: #0A0A0A;
+  --color-subject-english: #D6FFFB;
+  --color-on-subject-english: #0A0A0A;
+  --color-subject-history: #FFE7D1;
+  --color-on-subject-history: #7C2D12;
+  --color-subject-geo: #E0F2FE;
+  --color-on-subject-geo: #075985;
+  --color-subject-lang: #FFE4EE;
   --color-on-subject-lang: #9D174D;
-  --color-subject-cs: #FEF3C7;
-  --color-on-subject-cs: #92400E;
+  --color-subject-cs: #0A0A0A;
+  --color-on-subject-cs: #CEFF00;
 
-  --color-success: #15803D;
-  --color-on-success: #FFFFFF;
-  --color-success-container: #DCFCE7;
-  --color-on-success-container: #14532D;
+  --color-success: #CEFF00;
+  --color-on-success: #0A0A0A;
+  --color-success-container: #CEFF00;
+  --color-on-success-container: #0A0A0A;
 
-  --color-warning-container: #FEF3C7;
-  --color-on-warning-container: #78350F;
-  --color-warning-border: #FDE68A;
+  --color-warning-container: #FFF4E5;
+  --color-on-warning-container: #0A0A0A;
+  --color-warning-border: #FF861C;
 
-  --color-light-primary: #9B2F00;
-  --color-light-on-primary: #FFFFFF;
-  --color-light-primary-container: #C2410C;
-  --color-light-on-primary-container: #FFECE7;
-  --color-light-secondary: #924A31;
-  --color-light-on-secondary: #FFFFFF;
-  --color-light-secondary-container: #FFDBD0;
-  --color-light-on-secondary-container: #581E08;
+  --color-light-primary: #CEFF00;
+  --color-light-on-primary: #0A0A0A;
+  --color-light-primary-container: #1801C5;
+  --color-light-on-primary-container: #FFFFFF;
 
-  --color-light-error: #BA1A1A;
+  --color-light-error: #F8286A;
   --color-light-on-error: #FFFFFF;
-  --color-light-error-container: #FEF2F2;
-  --color-light-on-error-container: #991B1B;
-  --color-light-overdue-border: #FECACA;
+  --color-light-error-container: #FFF0F5;
+  --color-light-on-error-container: #8A0935;
+  --color-light-overdue-border: #F8286A;
 
-  --color-light-surface: #FAF9F6;
+  --color-light-surface: #FFFFFF;
   --color-light-surface-container-lowest: #FFFFFF;
-  --color-light-surface-container-low: #F4F2ED;
-  --color-light-surface-container: #ECE9E2;
-  --color-light-surface-container-high: #E4E0D8;
-  --color-light-on-surface: #1C1917;
-  --color-light-on-surface-variant: #57534E;
-  --color-light-outline: #78716C;
-  --color-light-outline-variant: #E7E5E4;
+  --color-light-surface-container-low: #F5F5F5;
+  --color-light-surface-container: #EAEAEA;
+  --color-light-surface-container-high: #DDDDDD;
+  --color-light-on-surface: #0A0A0A;
+  --color-light-on-surface-variant: #51565A;
+  --color-light-outline: #0A0A0A;
+  --color-light-outline-variant: #0A0A0A;
 
   /* Typography */
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-headline: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-title: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-label: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --text-display-lg: 2.25rem;
-  --text-display-lg--line-height: 2.625rem;
-  --text-display-lg--letter-spacing: -0.046875rem;
+  --text-display-lg--line-height: 2.4rem;
+  --text-display-lg--letter-spacing: -0.04em;
   --text-display-lg--font-weight: 700;
 
   --text-display-lg-mobile: 1.75rem;
-  --text-display-lg-mobile--line-height: 2.125rem;
-  --text-display-lg-mobile--letter-spacing: -0.03125rem;
+  --text-display-lg-mobile--line-height: 1.95rem;
+  --text-display-lg-mobile--letter-spacing: -0.03em;
   --text-display-lg-mobile--font-weight: 700;
 
-  --text-headline-md: 1.375rem;
-  --text-headline-md--line-height: 1.75rem;
-  --text-headline-md--letter-spacing: -0.01875rem;
+  --text-headline-md: 1.3rem;
+  --text-headline-md--line-height: 1.55rem;
+  --text-headline-md--letter-spacing: -0.02em;
   --text-headline-md--font-weight: 700;
 
-  --text-title-md: 1rem;
-  --text-title-md--line-height: 1.375rem;
-  --text-title-md--letter-spacing: -0.00625rem;
-  --text-title-md--font-weight: 600;
+  --text-title-md: 0.975rem;
+  --text-title-md--line-height: 1.35rem;
+  --text-title-md--letter-spacing: -0.01em;
+  --text-title-md--font-weight: 700;
 
   --text-body-md: 0.875rem;
-  --text-body-md--line-height: 1.25rem;
+  --text-body-md--line-height: 1.3rem;
   --text-body-md--letter-spacing: 0rem;
-  --text-body-md--font-weight: 400;
+  --text-body-md--font-weight: 500;
 
-  --text-label-lg: 0.875rem;
-  --text-label-lg--line-height: 1.125rem;
-  --text-label-lg--letter-spacing: 0rem;
-  --text-label-lg--font-weight: 600;
+  --text-label-lg: 0.8125rem;
+  --text-label-lg--line-height: 1.1rem;
+  --text-label-lg--letter-spacing: 0.04em;
+  --text-label-lg--font-weight: 700;
 
-  --text-label-sm: 0.75rem;
+  --text-label-sm: 0.72rem;
   --text-label-sm--line-height: 1rem;
-  --text-label-sm--letter-spacing: 0.0125rem;
-  --text-label-sm--font-weight: 600;
+  --text-label-sm--letter-spacing: 0.05em;
+  --text-label-sm--font-weight: 700;
 
-  --text-mono-sm: 0.75rem;
+  --text-mono-sm: 0.72rem;
   --text-mono-sm--line-height: 1rem;
-  --text-mono-sm--letter-spacing: 0rem;
-  --text-mono-sm--font-weight: 400;
+  --text-mono-sm--letter-spacing: 0.02em;
+  --text-mono-sm--font-weight: 700;
 
-  /* Shapes */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  /* Crisp Hardware Geometry */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
 
   /* Spacing */
   --spacing-gutter-xs: 4px;
@@ -120,63 +122,58 @@
 
 :root {
   color-scheme: light;
+  --tg-grid-line: rgba(10, 10, 10, 0.055);
+  --tg-shadow-ink: #0A0A0A;
+  --tg-shadow-blue: #1801C5;
+  --tg-shadow-hot: #F8286A;
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* StudyFlow Dark / Night Tokens from DESIGN.md */
+/* Stealth PCB Night Mode */
 html[data-theme="night"] {
   color-scheme: dark;
+  --tg-grid-line: rgba(206, 255, 0, 0.055);
+  --tg-shadow-ink: #CEFF00;
+  --tg-shadow-blue: #45FFEF;
+  --tg-shadow-hot: #F8286A;
 
-  --color-light-primary: #FFB59D;
-  --color-light-on-primary: #5D1800;
-  --color-light-primary-container: #FF8E6B;
-  --color-light-on-primary-container: #5D1800;
-  --color-light-secondary: #FFB59D;
-  --color-light-on-secondary: #581E08;
-  --color-light-secondary-container: #75331C;
-  --color-light-on-secondary-container: #FFDBD0;
+  --color-tg-blue: #5468FF;
+  --color-light-primary-container: #5468FF;
 
-  --color-light-error: #FFB4AB;
-  --color-light-on-error: #690005;
-  --color-light-error-container: #450A0A;
-  --color-light-on-error-container: #FECACA;
-  --color-light-overdue-border: #7F1D1D;
+  --color-light-surface: #0E0E12;
+  --color-light-surface-container-lowest: #14141A;
+  --color-light-surface-container-low: #0A0A0C;
+  --color-light-surface-container: #1C1C24;
+  --color-light-surface-container-high: #262630;
+  --color-light-on-surface: #F5F5F5;
+  --color-light-on-surface-variant: #B3B8C2;
+  --color-light-outline: #383C4A;
+  --color-light-outline-variant: #383C4A;
 
-  --color-light-surface: #1C1917;
-  --color-light-surface-container-lowest: #141210;
-  --color-light-surface-container-low: #24201D;
-  --color-light-surface-container: #2D2824;
-  --color-light-surface-container-high: #38322D;
-  --color-light-on-surface: #F5F5F4;
-  --color-light-on-surface-variant: #D6D3D1;
-  --color-light-outline: #A8A29E;
-  --color-light-outline-variant: #44403C;
+  --color-light-error-container: #260B15;
+  --color-light-on-error-container: #FF8FB3;
+  --color-light-overdue-border: #F8286A;
 
-  --color-success: #4ADE80;
-  --color-on-success: #052E16;
-  --color-success-container: #14532D;
-  --color-on-success-container: #DCFCE7;
+  --color-warning-container: #241608;
+  --color-on-warning-container: #FFD1A3;
+  --color-warning-border: #FF861C;
 
-  --color-warning-container: #451A03;
-  --color-on-warning-container: #FDE68A;
-  --color-warning-border: #78350F;
-
-  --color-subject-math: #1E3A8A;
-  --color-on-subject-math: #DBEAFE;
-  --color-subject-science: #14532D;
-  --color-on-subject-science: #DCFCE7;
-  --color-subject-english: #581C87;
-  --color-on-subject-english: #F3E8FF;
-  --color-subject-history: #7C2D12;
-  --color-on-subject-history: #FFEDD5;
-  --color-subject-geo: #134E4A;
-  --color-on-subject-geo: #CCFBF1;
-  --color-subject-lang: #831843;
-  --color-on-subject-lang: #FCE7F3;
-  --color-subject-cs: #78350F;
-  --color-on-subject-cs: #FEF3C7;
+  --color-subject-math: #1C2366;
+  --color-on-subject-math: #DCE2FF;
+  --color-subject-science: #CEFF00;
+  --color-on-subject-science: #0A0A0A;
+  --color-subject-english: #0C3B38;
+  --color-on-subject-english: #45FFEF;
+  --color-subject-history: #3B1E08;
+  --color-on-subject-history: #FFC999;
+  --color-subject-geo: #0F2D42;
+  --color-on-subject-geo: #BFE8FF;
+  --color-subject-lang: #3D1025;
+  --color-on-subject-lang: #FFC2D9;
+  --color-subject-cs: #CEFF00;
+  --color-on-subject-cs: #0A0A0A;
 }
 
 html,
@@ -187,10 +184,19 @@ body {
 body {
   font-family: var(--font-body);
   background-color: var(--color-light-surface-container-low);
+  background-image:
+    linear-gradient(to right, var(--tg-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--tg-grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
   color: var(--color-light-on-surface);
-  transition: background-color 320ms var(--ease-spring), color 320ms var(--ease-spring);
+  transition: background-color 280ms var(--ease-spring), color 280ms var(--ease-spring);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #CEFF00;
+  color: #0A0A0A;
 }
 
 /* Prevent iOS zoom on focus while keeping inputs readable */
@@ -209,9 +215,25 @@ textarea {
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  .tg-shadow {
+    box-shadow: 4px 4px 0 var(--tg-shadow-ink);
+  }
+
+  .tg-shadow-sm {
+    box-shadow: 2px 2px 0 var(--tg-shadow-ink);
+  }
+
+  .tg-shadow-blue {
+    box-shadow: 5px 5px 0 var(--tg-shadow-blue);
+  }
+
+  .tg-shadow-hot {
+    box-shadow: 4px 4px 0 var(--tg-shadow-hot);
+  }
 }
 
-/* ─── Silky GPU-Composited Choreography ─── */
+/* ─── GPU-Composited Choreography ─── */
 @keyframes card-enter {
   from {
     opacity: 0;
@@ -237,11 +259,11 @@ textarea {
 @keyframes panel-in {
   from {
     opacity: 0;
-    transform: translate3d(0, -4px, 0) scale(0.988);
+    transform: translate3d(0, -4px, 0);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -287,86 +309,123 @@ textarea {
 @keyframes sheet-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 26px, 0) scale(0.97);
+    transform: translate3d(0, 22px, 0);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes sheet-down {
   from {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
   to {
     opacity: 0;
-    transform: translate3d(0, 22px, 0) scale(0.97);
+    transform: translate3d(0, 20px, 0);
   }
 }
 
 @keyframes toast-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.94);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 @layer components {
   .animate-card-enter {
-    animation: card-enter 340ms var(--ease-spring) backwards;
-    animation-delay: calc(min(var(--stagger, 0), 8) * 32ms);
+    animation: card-enter 300ms var(--ease-spring) backwards;
+    animation-delay: calc(min(var(--stagger, 0), 8) * 28ms);
   }
 
   .animate-view-switch {
-    animation: view-switch 240ms var(--ease-spring) both;
+    animation: view-switch 220ms var(--ease-spring) both;
   }
 
   .animate-panel-in {
-    animation: panel-in 240ms var(--ease-spring) both;
+    animation: panel-in 220ms var(--ease-spring) both;
   }
 
   .animate-check-pop {
-    animation: check-pop 280ms var(--ease-elastic);
+    animation: check-pop 260ms var(--ease-elastic);
   }
 
   .animate-check-draw path {
     stroke-dasharray: 24;
     stroke-dashoffset: 0;
-    animation: check-draw 220ms var(--ease-spring) both;
+    animation: check-draw 200ms var(--ease-spring) both;
   }
 
   .animate-backdrop-in {
-    animation: backdrop-in 220ms var(--ease-fluid) both;
+    animation: backdrop-in 200ms var(--ease-fluid) both;
   }
 
   .animate-backdrop-out {
-    animation: backdrop-out 180ms var(--ease-fluid) both;
+    animation: backdrop-out 160ms var(--ease-fluid) both;
   }
 
   .animate-sheet-up {
-    animation: sheet-up 300ms var(--ease-fluid) both;
+    animation: sheet-up 260ms var(--ease-fluid) both;
   }
 
   .animate-sheet-down {
-    animation: sheet-down 180ms var(--ease-fluid) both;
+    animation: sheet-down 160ms var(--ease-fluid) both;
   }
 
   .animate-toast-in {
-    animation: toast-in 260ms var(--ease-spring) both;
+    animation: toast-in 240ms var(--ease-spring) both;
   }
 
-  /* Smooth CSS Grid row collapse/expand (placed in @layer components so Tailwind display utilities win) */
+  .animate-ticker {
+    animation: ticker-scroll 26s linear infinite;
+  }
+
+  .animate-ticker:hover {
+    animation-play-state: paused;
+  }
+
+  .tg-btn {
+    border: 2px solid var(--color-light-outline);
+    box-shadow: 3px 3px 0 var(--tg-shadow-ink);
+    transition: transform 140ms var(--ease-spring), box-shadow 140ms var(--ease-spring), background-color 140ms var(--ease-spring), color 140ms var(--ease-spring);
+  }
+
+  .tg-btn:hover {
+    transform: translate(-1.5px, -1.5px);
+    box-shadow: 5px 5px 0 var(--tg-shadow-blue);
+  }
+
+  .tg-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--tg-shadow-ink);
+  }
+
+  .tg-btn-lime {
+    background-color: #CEFF00;
+    color: #0A0A0A;
+  }
+
   .accordion-grid {
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
-    transition: grid-template-rows 300ms var(--ease-spring), opacity 240ms var(--ease-spring);
+    transition: grid-template-rows 280ms var(--ease-spring), opacity 220ms var(--ease-spring);
   }
 
   .accordion-grid[data-open="true"] {
@@ -390,10 +449,12 @@ textarea {
   .animate-backdrop-out,
   .animate-sheet-up,
   .animate-sheet-down,
-  .animate-toast-in {
+  .animate-toast-in,
+  .animate-ticker {
     animation: none !important;
   }
   .accordion-grid,
+  .tg-btn,
   *,
   *::before,
   *::after {

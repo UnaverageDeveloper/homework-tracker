@@ -43,7 +43,7 @@ export function triggerConfettiBurst(canvas) {
   canvas.style.display = "block";
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  const COLORS = ["#9B2F00", "#15803D", "#F59E0B", "#1E40AF", "#6B21A8"];
+  const COLORS = ["#CEFF00", "#1801C5", "#45FFEF", "#F8286A", "#FF861C"];
   const pieces = Array.from({ length: 65 }, () => ({
     x: w * (0.25 + Math.random() * 0.5),
     y: h * 0.45,

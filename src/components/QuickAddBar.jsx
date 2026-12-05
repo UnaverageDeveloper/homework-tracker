@@ -14,20 +14,20 @@ export default function QuickAddBar({ onAdd }) {
   const titleRef = useRef(null);
 
   const quickDates = [
-    { label: "Today", value: todayStr() },
-    { label: "Tomorrow", value: offsetDateStr(1) },
-    { label: "This Fri", value: nextFridayStr() },
+    { label: "TODAY", value: todayStr() },
+    { label: "TOMORROW", value: offsetDateStr(1) },
+    { label: "THIS FRI", value: nextFridayStr() },
   ];
 
   function handleSubmit(e) {
     e.preventDefault();
     if (!title.trim()) {
-      setError("Enter an assignment title to add it.");
+      setError("ENTER AN ASSIGNMENT TITLE TO ADD IT.");
       titleRef.current?.focus();
       return;
     }
     if (!dueDate) {
-      setError("Pick a due date.");
+      setError("PICK A DUE DATE.");
       return;
     }
     onAdd(title.trim(), subject, dueDate, notes.trim(), size);
@@ -41,26 +41,27 @@ export default function QuickAddBar({ onAdd }) {
   return (
     <section
       aria-labelledby="quick-add-heading"
-      className="hidden md:block rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+      className="hidden md:block rounded-md border-2 border-light-outline bg-light-surface-container-lowest tg-shadow overflow-hidden transition-colors duration-250"
     >
-      <div className="flex items-center justify-between gap-2 mb-3">
+      {/* TechGeeks Header Bar */}
+      <div className="flex items-center justify-between gap-2 bg-[#0A0A0A] text-[#CEFF00] px-4 py-2 border-b-2 border-light-outline">
         <h2
           id="quick-add-heading"
-          className="font-headline text-title-md text-light-on-surface"
+          className="font-mono text-[11px] font-extrabold tracking-[0.12em] uppercase"
         >
-          Quick Add Assignment
+          Quick Drop // 5-Sec Entry
         </h2>
-        <span className="font-mono text-mono-sm text-light-outline">
-          Desktop fast entry
+        <span className="font-mono text-[10px] text-white/75 uppercase">
+          DESKTOP WORKBENCH
         </span>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3">
+      <form onSubmit={handleSubmit} noValidate className="p-4 flex flex-col gap-3">
         <div className="grid grid-cols-[125px_1fr_168px] gap-2.5 items-end">
           <div className="flex flex-col gap-1">
             <label
               htmlFor="qa-subject"
-              className="font-body text-label-sm text-light-on-surface-variant"
+              className="font-mono text-[10px] font-bold tracking-[0.1em] uppercase text-light-on-surface-variant"
             >
               Class
             </label>
@@ -68,7 +69,7 @@ export default function QuickAddBar({ onAdd }) {
               id="qa-subject"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="w-full rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface transition-colors duration-200 focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              className="w-full h-[42px] rounded-none border-2 border-light-outline bg-light-surface px-2.5 font-mono text-xs font-bold text-light-on-surface transition-colors focus:outline-3 focus:outline-tg-blue focus:outline-offset-2"
             >
               {SUBJECTS.map((s) => (
                 <option key={s.name} value={s.name}>
@@ -81,7 +82,7 @@ export default function QuickAddBar({ onAdd }) {
           <div className="flex flex-col gap-1 min-w-0">
             <label
               htmlFor="qa-title"
-              className="font-body text-label-sm text-light-on-surface-variant"
+              className="font-mono text-[10px] font-bold tracking-[0.1em] uppercase text-light-on-surface-variant"
             >
               Assignment
             </label>
@@ -97,10 +98,10 @@ export default function QuickAddBar({ onAdd }) {
                 setTitle(e.target.value);
                 if (error) setError("");
               }}
-              className={`w-full rounded-md border bg-light-surface px-3.5 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-outline transition-colors duration-200 focus:outline-none focus:ring-1 ${
+              className={`w-full h-[42px] rounded-none border-2 bg-light-surface px-3 font-mono text-sm font-medium text-light-on-surface placeholder:text-light-on-surface-variant/60 transition-colors focus:outline-3 focus:outline-offset-2 ${
                 error && !title.trim()
-                  ? "border-light-error focus:border-light-error focus:ring-light-error"
-                  : "border-light-outline-variant focus:border-light-primary focus:ring-light-primary"
+                  ? "border-light-error focus:outline-light-error"
+                  : "border-light-outline focus:outline-tg-blue"
               }`}
             />
           </div>
@@ -108,9 +109,9 @@ export default function QuickAddBar({ onAdd }) {
           <div className="flex flex-col gap-1">
             <label
               htmlFor="qa-due"
-              className="font-body text-label-sm text-light-on-surface-variant"
+              className="font-mono text-[10px] font-bold tracking-[0.1em] uppercase text-light-on-surface-variant"
             >
-              Due date
+              Due Date
             </label>
             <input
               id="qa-due"
@@ -120,7 +121,7 @@ export default function QuickAddBar({ onAdd }) {
                 setDueDate(e.target.value);
                 if (error) setError("");
               }}
-              className="w-full rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-2 font-mono text-mono-sm text-light-on-surface tabular-nums transition-colors duration-200 focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              className="w-full h-[42px] rounded-none border-2 border-light-outline bg-light-surface px-2.5 font-mono text-xs font-bold text-light-on-surface tabular-nums transition-colors focus:outline-3 focus:outline-tg-blue focus:outline-offset-2"
             />
           </div>
         </div>
@@ -137,16 +138,16 @@ export default function QuickAddBar({ onAdd }) {
               maxLength={160}
               autoComplete="off"
               tabIndex={showNotes ? 0 : -1}
-              placeholder="Optional notes, pages, or link..."
+              placeholder="Optional specs, pages, or repo link..."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-outline transition-colors duration-200 focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              className="w-full h-[40px] rounded-none border-2 border-light-outline bg-light-surface px-3 font-mono text-xs font-medium text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:outline-3 focus:outline-tg-blue focus:outline-offset-2"
             />
           </div>
         </div>
 
         <div className="flex items-center justify-between gap-2 pt-0.5">
-          <div className="flex items-center gap-1 flex-wrap min-w-0">
+          <div className="flex items-center gap-1.5 flex-wrap min-w-0">
             {quickDates.map((d) => {
               const active = dueDate === d.value;
               return (
@@ -155,10 +156,10 @@ export default function QuickAddBar({ onAdd }) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setDueDate(d.value)}
-                  className={`rounded-full px-2.5 py-1 font-body text-label-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95 cursor-pointer ${
+                  className={`rounded-sm border-[1.5px] border-light-outline px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition-all duration-150 focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2 active:scale-95 cursor-pointer ${
                     active
-                      ? "bg-light-on-surface text-light-surface-container-lowest"
-                      : "bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container"
+                      ? "bg-[#0A0A0A] text-[#CEFF00]"
+                      : "bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container"
                   }`}
                 >
                   {d.label}
@@ -166,8 +167,8 @@ export default function QuickAddBar({ onAdd }) {
               );
             })}
 
-            <span className="text-light-outline-variant mx-0.5" aria-hidden="true">
-              |
+            <span className="font-mono text-light-on-surface-variant mx-0.5" aria-hidden="true">
+              //
             </span>
 
             {Object.entries(SIZE_INFO).map(([key, info]) => {
@@ -178,10 +179,10 @@ export default function QuickAddBar({ onAdd }) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSize(key)}
-                  className={`rounded-full px-2.5 py-1 font-body text-label-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95 cursor-pointer ${
+                  className={`rounded-sm border-[1.5px] border-light-outline px-2.5 py-1 font-mono text-[11px] font-bold transition-all duration-150 focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2 active:scale-95 cursor-pointer ${
                     active
-                      ? "bg-light-on-surface text-light-surface-container-lowest"
-                      : "bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container"
+                      ? "bg-tg-blue text-white"
+                      : "bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container"
                   }`}
                 >
                   {info.label}
@@ -192,22 +193,22 @@ export default function QuickAddBar({ onAdd }) {
             <button
               type="button"
               onClick={() => setShowNotes((v) => !v)}
-              className="rounded-full px-2.5 py-1 font-body text-label-sm text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-200 cursor-pointer"
+              className="rounded-sm border-[1.5px] border-dashed border-light-outline px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer"
             >
-              {showNotes ? "Hide notes" : "+ Notes"}
+              {showNotes ? "- Notes" : "+ Notes"}
             </button>
           </div>
 
           <button
             type="submit"
-            className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-body text-label-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-light-primary-container hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-1 active:scale-95 cursor-pointer"
+            className="tg-btn tg-btn-lime shrink-0 inline-flex items-center gap-1.5 rounded-sm px-4 py-2 font-mono text-label-sm uppercase cursor-pointer focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2"
           >
             <svg
               className="w-3.5 h-3.5"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth={2.5}
+              strokeWidth={2.8}
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
@@ -220,8 +221,8 @@ export default function QuickAddBar({ onAdd }) {
         </div>
 
         {error && (
-          <p role="alert" className="font-body text-label-sm text-light-error animate-panel-in">
-            {error}
+          <p role="alert" className="font-mono text-label-sm text-light-error animate-panel-in">
+            ! {error}
           </p>
         )}
       </form>

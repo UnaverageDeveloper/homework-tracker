@@ -9,16 +9,21 @@ export default function SpotlightBanner({ task, onFocus }) {
   return (
     <section
       aria-label="Recommended assignment to tackle first"
-      className="rounded-md border border-warning-border bg-warning-container px-4 py-3 flex items-center justify-between gap-3 flex-wrap animate-panel-in transition-colors duration-300"
+      className="rounded-md border-2 border-light-outline bg-light-surface-container-lowest tg-shadow-blue px-4 py-3 flex items-center justify-between gap-3 flex-wrap animate-panel-in"
     >
-      <div className="min-w-0 flex-1 flex flex-col gap-0.5">
-        <span className="font-body text-label-sm text-on-warning-container">
-          Start here first
-        </span>
-        <p className="font-body text-body-md font-semibold text-on-warning-container truncate">
-          {task.subject}: {task.title} ·{" "}
-          <span className="font-mono text-mono-sm font-normal">
-            {dueLabel(task.dueDate, false)} · {sizeInfo.label}
+      <div className="min-w-0 flex-1 flex flex-col gap-1">
+        <div className="flex items-center gap-2">
+          <mark className="bg-[#CEFF00] text-[#0A0A0A] px-1.5 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-[0.1em]">
+            PRIORITY // NEXT UP
+          </mark>
+          <span className="font-mono text-[11px] font-bold text-tg-blue uppercase">
+            {sizeInfo.label}
+          </span>
+        </div>
+        <p className="font-body text-title-md text-light-on-surface truncate">
+          {task.subject}: {task.title}{" "}
+          <span className="font-mono text-mono-sm text-light-on-surface-variant">
+            ({dueLabel(task.dueDate, false)})
           </span>
         </p>
       </div>
@@ -26,14 +31,14 @@ export default function SpotlightBanner({ task, onFocus }) {
       <button
         type="button"
         onClick={() => onFocus(task)}
-        className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-light-on-surface text-light-surface-container-lowest px-3.5 py-1.5 font-body text-label-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-90 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95 cursor-pointer"
+        className="tg-btn tg-btn-lime shrink-0 inline-flex items-center gap-1.5 rounded-sm px-3.5 py-2 font-mono text-label-sm uppercase cursor-pointer focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2"
       >
         <svg
           className="w-3.5 h-3.5"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth={2.2}
+          strokeWidth={2.4}
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"

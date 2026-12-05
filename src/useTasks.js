@@ -101,7 +101,7 @@ export function useTasks() {
     const isNight = meta.theme === "night";
     document.documentElement.setAttribute("data-theme", isNight ? "night" : "paper");
     const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) themeMeta.setAttribute("content", isNight ? "#1C1917" : "#FAF9F6");
+    if (themeMeta) themeMeta.setAttribute("content", isNight ? "#0A0A0C" : "#F5F5F5");
   }, [meta]);
 
   const addTask = (title, subject, dueDate, notes = "", size = "normal") =>
