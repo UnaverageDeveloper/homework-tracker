@@ -1,215 +1,306 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { SUBJECTS } from "../subjects.js";
-import { offsetDateStr, todayStr } from "../dates.js";
+import { SIZE_INFO } from "../useTasks.js";
+import { nextMondayStr, offsetDateStr, todayStr } from "../dates.js";
 
 export default function AddTaskSheet({ onAdd, onClose }) {
   const [title, setTitle] = useState("");
-  const [subject, setSubject] = useState("Maths");
+  const [notes, setNotes] = useState("");
+  const [subject, setSubject] = useState("Math");
   const [dueDate, setDueDate] = useState(todayStr());
+  const [size, setSize] = useState("normal");
   const [error, setError] = useState("");
+  const [closing, setClosing] = useState(false);
   const titleRef = useRef(null);
+  const closeTimerRef = useRef(null);
+
+  const requestClose = useCallback(() => {
+    if (closing) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      onClose();
+      return;
+    }
+    setClosing(true);
+    closeTimerRef.current = setTimeout(onClose, 180);
+  }, [closing, onClose]);
 
   useEffect(() => {
-    const t = setTimeout(() => titleRef.current?.focus(), 150);
+    const t = setTimeout(() => titleRef.current?.focus(), 140);
     const onKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") requestClose();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
       clearTimeout(t);
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [onClose]);
+  }, [requestClose]);
 
   function handleSubmit(e) {
     e.preventDefault();
     if (!title.trim()) {
-      setError("Please enter a task title.");
+      setError("Please enter an assignment title.");
       titleRef.current?.focus();
       return;
     }
     if (!dueDate) {
-      setError("Please pick a due date.");
+      setError("Please choose a due date.");
       return;
     }
-    onAdd(title.trim(), subject, dueDate);
-    onClose();
+    onAdd(title.trim(), subject, dueDate, notes.trim(), size);
+    requestClose();
   }
 
-  const today = todayStr();
-  const tomorrow = offsetDateStr(1);
+  const quickDates = [
+    { label: "Today", value: todayStr() },
+    { label: "Tomorrow", value: offsetDateStr(1) },
+    { label: "Next Mon", value: nextMondayStr() },
+  ];
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col justify-end bg-slate-900/35 backdrop-blur-[2px]"
+      className={`fixed inset-0 z-40 bg-light-on-surface/40 backdrop-blur-[3px] flex items-end md:items-center justify-center p-4 ${
+        closing ? "animate-backdrop-out" : "animate-backdrop-in"
+      }`}
       role="dialog"
       aria-modal="true"
-      aria-labelledby="sheet-title"
-      onClick={(e) => e.target === e.currentTarget && onClose()}
+      aria-labelledby="modal-title"
+      onClick={(e) => e.target === e.currentTarget && requestClose()}
     >
-      <div className="bg-white rounded-t-3xl shadow-2xl px-5 pt-3 pb-8 w-full max-w-md mx-auto animate-slide-up border-t border-slate-100">
-        {/* Handle */}
-        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-slate-200" />
-
-        <div className="flex items-center justify-between mb-4">
-          <h2 id="sheet-title" className="text-lg font-bold text-slate-900">
-            Add Homework
+      <div
+        className={`w-full max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-4 shadow-xl max-h-[90dvh] overflow-y-auto ${
+          closing ? "animate-sheet-down" : "animate-sheet-up"
+        }`}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <h2
+            id="modal-title"
+            className="font-headline text-headline-md text-light-on-surface"
+          >
+            Add homework
           </h2>
           <button
             type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition cursor-pointer"
+            onClick={requestClose}
+            aria-label="Close dialog"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-light-surface-container hover:rotate-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-90 cursor-pointer"
           >
             <svg
-              className="h-5 w-5"
-              fill="none"
+              className="w-4 h-4"
               viewBox="0 0 24 24"
+              fill="none"
               stroke="currentColor"
               strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M6 18L18 6M6 6l12 12"
-              />
+              <path d="M18 6L6 18M6 6l12 12" />
             </svg>
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="space-y-4">
-          {/* Title */}
-          <div>
+        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+          {/* Assignment Title */}
+          <div className="flex flex-col gap-1.5">
             <label
-              htmlFor="task-title"
-              className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5"
+              htmlFor="hw-title"
+              className="font-body text-label-sm text-light-on-surface-variant"
             >
-              Task <span aria-hidden="true" className="text-red-500">*</span>
+              Assignment title
             </label>
             <input
-              id="task-title"
+              id="hw-title"
               ref={titleRef}
               type="text"
-              placeholder="e.g. Chapter 5 algebra exercises"
+              required
+              aria-invalid={Boolean(error && !title.trim())}
+              maxLength={120}
+              autoComplete="off"
+              placeholder="e.g., Biology Ch. 6 Reading Notes"
               value={title}
               onChange={(e) => {
                 setTitle(e.target.value);
-                setError("");
+                if (error) setError("");
               }}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 focus:outline-none transition"
-              maxLength={120}
-              required
-              autoComplete="off"
+              className={`w-full rounded-md border bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:ring-1 transition-all duration-200 ${
+                error && !title.trim()
+                  ? "border-light-error focus:border-light-error focus:ring-light-error"
+                  : "border-light-outline-variant focus:border-light-primary focus:ring-light-primary"
+              }`}
             />
           </div>
 
-          {/* Subject pills */}
-          <div>
-            <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+          {/* Subject Picker */}
+          <div className="flex flex-col gap-2">
+            <span className="font-body text-label-sm text-light-on-surface-variant">
               Subject
             </span>
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Subject">
+            <div
+              className="flex flex-wrap gap-2"
+              role="radiogroup"
+              aria-label="Choose subject"
+            >
               {SUBJECTS.map((s) => {
-                const active = subject === s.name;
+                const isSelected = subject === s.name;
                 return (
                   <button
                     key={s.name}
                     type="button"
-                    aria-pressed={active}
+                    role="radio"
+                    aria-checked={isSelected}
                     onClick={() => setSubject(s.name)}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition cursor-pointer ${
-                      active
-                        ? `${s.chip} ring-2 ring-indigo-500/25 shadow-xs`
-                        : "border-slate-200 bg-slate-50/70 text-slate-600 hover:bg-slate-100"
+                    className={`inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 font-body text-label-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-1 active:scale-95 cursor-pointer ${
+                      s.chip
+                    } ${
+                      isSelected
+                        ? `ring-2 ${s.ring} scale-[1.02]`
+                        : "opacity-80 hover:opacity-100"
                     }`}
                   >
-                    <span
-                      className={`h-1.5 w-1.5 rounded-full ${s.dot}`}
-                      aria-hidden="true"
-                    />
-                    {s.name}
+                    {isSelected && (
+                      <svg
+                        className="w-3.5 h-3.5 shrink-0 animate-check-pop"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2.5}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 13l4 4L19 7" />
+                      </svg>
+                    )}
+                    <span>{s.name}</span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Due date */}
-          <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label
-                htmlFor="task-due"
-                className="text-xs font-semibold uppercase tracking-wider text-slate-500"
-              >
-                Due date <span aria-hidden="true" className="text-red-500">*</span>
-              </label>
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDueDate(today);
-                    setError("");
-                  }}
-                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition cursor-pointer ${
-                    dueDate === today
-                      ? "bg-indigo-100 text-indigo-700"
-                      : "bg-slate-100 text-slate-500 hover:bg-slate-200"
-                  }`}
-                >
-                  Today
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDueDate(tomorrow);
-                    setError("");
-                  }}
-                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition cursor-pointer ${
-                    dueDate === tomorrow
-                      ? "bg-indigo-100 text-indigo-700"
-                      : "bg-slate-100 text-slate-500 hover:bg-slate-200"
-                  }`}
-                >
-                  Tomorrow
-                </button>
-              </div>
+          {/* Due Date */}
+          <div className="flex flex-col gap-2">
+            <label
+              htmlFor="hw-date"
+              className="font-body text-label-sm text-light-on-surface-variant"
+            >
+              Due date
+            </label>
+            <div className="flex flex-wrap items-center gap-2">
+              {quickDates.map((chip) => {
+                const isSelected = dueDate === chip.value;
+                return (
+                  <button
+                    key={chip.label}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => {
+                      setDueDate(chip.value);
+                      if (error) setError("");
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-body text-label-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95 cursor-pointer ${
+                      isSelected
+                        ? "bg-light-on-surface text-light-surface-container-lowest"
+                        : "bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container"
+                    }`}
+                  >
+                    {chip.label}
+                  </button>
+                );
+              })}
             </div>
+            <div className="relative flex items-center">
+              <svg
+                className="w-4 h-4 text-light-on-surface-variant absolute left-3.5 pointer-events-none"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <input
+                id="hw-date"
+                type="date"
+                required
+                value={dueDate}
+                onChange={(e) => {
+                  setDueDate(e.target.value);
+                  if (error) setError("");
+                }}
+                className="w-full rounded-md border border-light-outline-variant bg-light-surface pl-10 pr-3.5 py-2 font-mono text-mono-sm text-light-on-surface tabular-nums focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary transition-all duration-200"
+              />
+            </div>
+          </div>
+
+          {/* Effort Size */}
+          <div className="flex flex-col gap-2">
+            <span className="font-body text-label-sm text-light-on-surface-variant">
+              Estimated effort
+            </span>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Estimated effort">
+              {Object.entries(SIZE_INFO).map(([key, info]) => {
+                const isSelected = size === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setSize(key)}
+                    className={`rounded-full px-3.5 py-1.5 font-body text-label-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95 cursor-pointer ${
+                      isSelected
+                        ? "bg-light-on-surface text-light-surface-container-lowest"
+                        : "bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container"
+                    }`}
+                  >
+                    {info.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Notes (optional) */}
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="hw-notes"
+              className="font-body text-label-sm text-light-on-surface-variant"
+            >
+              Notes (optional)
+            </label>
             <input
-              id="task-due"
-              type="date"
-              value={dueDate}
-              onChange={(e) => {
-                setDueDate(e.target.value);
-                setError("");
-              }}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 text-slate-900 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 focus:outline-none transition"
-              required
+              id="hw-notes"
+              type="text"
+              maxLength={160}
+              autoComplete="off"
+              placeholder="Pages, problem numbers, or link"
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              className="w-full rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary transition-all duration-200"
             />
           </div>
 
-          {/* Error */}
           {error && (
-            <p role="alert" className="text-xs text-red-600 font-semibold">
+            <p role="alert" className="font-body text-label-sm text-light-error animate-panel-in">
               {error}
             </p>
           )}
 
-          {/* Actions */}
-          <div className="flex gap-2.5 pt-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="flex-1 rounded-xl border border-slate-200 bg-white py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 active:bg-slate-100 transition cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="flex-1 rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 hover:bg-indigo-700 active:scale-[0.99] transition cursor-pointer"
-            >
-              Add Task
-            </button>
-          </div>
+          <button
+            type="submit"
+            className="w-full inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-6 py-3 font-body text-label-lg transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-light-primary-container hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.97] cursor-pointer"
+          >
+            Save assignment
+          </button>
         </form>
       </div>
     </div>

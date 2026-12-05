@@ -5,22 +5,47 @@ function toLocalDateStr(date) {
   ).padStart(2, "0")}`;
 }
 
+function parseLocalDate(dateStr) {
+  const parts = String(dateStr || "").split("-").map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+  return new Date(parts[0], parts[1] - 1, parts[2]);
+}
+
 export function todayStr() {
   return toLocalDateStr(new Date());
 }
 
 export function offsetDateStr(days) {
   const d = new Date();
+  d.setHours(0, 0, 0, 0);
   d.setDate(d.getDate() + days);
   return toLocalDateStr(d);
 }
 
-export function formatHeaderDate(date = new Date()) {
-  return date.toLocaleDateString("en-US", {
-    weekday: "long",
+export function nextMondayStr() {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  const diff = (8 - d.getDay()) % 7 || 7;
+  d.setDate(d.getDate() + diff);
+  return toLocalDateStr(d);
+}
+
+export function nextFridayStr() {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  const diff = (5 - d.getDay() + 7) % 7 || 7;
+  d.setDate(d.getDate() + diff);
+  return toLocalDateStr(d);
+}
+
+export function headerDateParts(date = new Date()) {
+  const weekday = date.toLocaleDateString("en-US", { weekday: "long" });
+  const dateLine = date.toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
+    year: "numeric",
   });
+  return { weekday, dateLine };
 }
 
 export function isToday(dateStr) {
@@ -36,28 +61,47 @@ export function isUpcoming(dateStr) {
 }
 
 export function daysUntil(dateStr) {
-  const [y, m, d] = dateStr.split("-").map(Number);
-  const due = new Date(y, m - 1, d);
+  const due = parseLocalDate(dateStr);
+  if (!due) return 999;
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   return Math.round((due - today) / 86400000);
 }
 
+export function isDueSoon(dateStr) {
+  const d = daysUntil(dateStr);
+  return d >= 0 && d <= 2;
+}
+
 export function formatDate(dateStr) {
-  const [y, m, d] = dateStr.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString(undefined, {
+  const d = parseLocalDate(dateStr);
+  if (!d) return "No date";
+  return d.toLocaleDateString("en-US", {
     weekday: "short",
-    day: "numeric",
     month: "short",
+    day: "numeric",
   });
 }
 
-export function dueLabel(dateStr) {
+export function formatMonthDay(dateStr) {
+  const d = parseLocalDate(dateStr);
+  if (!d) return "No date";
+  return d.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+  });
+}
+
+export function dueLabel(dateStr, completed = false) {
   const days = daysUntil(dateStr);
+  if (completed) {
+    if (days === 0) return "Completed · Today";
+    return `Completed · ${formatMonthDay(dateStr)}`;
+  }
   if (days === 0) return "Due today";
-  if (days === 1) return "Due tomorrow";
-  if (days === -1) return "1 day late";
-  if (days < 0) return `${-days} days late`;
-  if (days <= 7) return `In ${days} days`;
+  if (days === 1) return `Tomorrow · ${formatMonthDay(dateStr)}`;
+  if (days === -1) return "Overdue · Yesterday";
+  if (days < -1) return `Overdue · ${formatMonthDay(dateStr)}`;
+  if (days <= 6) return `In ${days} days · ${formatMonthDay(dateStr)}`;
   return formatDate(dateStr);
 }

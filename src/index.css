@@ -1,8 +1,182 @@
 @import "tailwindcss";
 
-/* Bright, high-contrast base */
+@theme {
+  /* StudyFlow Semantic Color Tokens (Light / Paper default) */
+  --color-accent: #F59E0B;
+  --color-on-accent: #1C1917;
+
+  --color-subject-math: #DBEAFE;
+  --color-on-subject-math: #1E40AF;
+  --color-subject-science: #DCFCE7;
+  --color-on-subject-science: #166534;
+  --color-subject-english: #F3E8FF;
+  --color-on-subject-english: #6B21A8;
+  --color-subject-history: #FFEDD5;
+  --color-on-subject-history: #9A3412;
+  --color-subject-geo: #CCFBF1;
+  --color-on-subject-geo: #115E59;
+  --color-subject-lang: #FCE7F3;
+  --color-on-subject-lang: #9D174D;
+  --color-subject-cs: #FEF3C7;
+  --color-on-subject-cs: #92400E;
+
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #DCFCE7;
+  --color-on-success-container: #14532D;
+
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #78350F;
+  --color-warning-border: #FDE68A;
+
+  --color-light-primary: #9B2F00;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #C2410C;
+  --color-light-on-primary-container: #FFECE7;
+  --color-light-secondary: #924A31;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFDBD0;
+  --color-light-on-secondary-container: #581E08;
+
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FEF2F2;
+  --color-light-on-error-container: #991B1B;
+  --color-light-overdue-border: #FECACA;
+
+  --color-light-surface: #FAF9F6;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F4F2ED;
+  --color-light-surface-container: #ECE9E2;
+  --color-light-surface-container-high: #E4E0D8;
+  --color-light-on-surface: #1C1917;
+  --color-light-on-surface-variant: #57534E;
+  --color-light-outline: #78716C;
+  --color-light-outline-variant: #E7E5E4;
+
+  /* Typography */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --text-display-lg: 2.25rem;
+  --text-display-lg--line-height: 2.625rem;
+  --text-display-lg--letter-spacing: -0.046875rem;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 1.75rem;
+  --text-display-lg-mobile--line-height: 2.125rem;
+  --text-display-lg-mobile--letter-spacing: -0.03125rem;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 1.375rem;
+  --text-headline-md--line-height: 1.75rem;
+  --text-headline-md--letter-spacing: -0.01875rem;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.375rem;
+  --text-title-md--letter-spacing: -0.00625rem;
+  --text-title-md--font-weight: 600;
+
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.25rem;
+  --text-body-md--letter-spacing: 0rem;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.125rem;
+  --text-label-lg--letter-spacing: 0rem;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--letter-spacing: 0.0125rem;
+  --text-label-sm--font-weight: 600;
+
+  --text-mono-sm: 0.75rem;
+  --text-mono-sm--line-height: 1rem;
+  --text-mono-sm--letter-spacing: 0rem;
+  --text-mono-sm--font-weight: 400;
+
+  /* Shapes */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 16px;
+}
+
 :root {
   color-scheme: light;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* StudyFlow Dark / Night Tokens from DESIGN.md */
+html[data-theme="night"] {
+  color-scheme: dark;
+
+  --color-light-primary: #FFB59D;
+  --color-light-on-primary: #5D1800;
+  --color-light-primary-container: #FF8E6B;
+  --color-light-on-primary-container: #5D1800;
+  --color-light-secondary: #FFB59D;
+  --color-light-on-secondary: #581E08;
+  --color-light-secondary-container: #75331C;
+  --color-light-on-secondary-container: #FFDBD0;
+
+  --color-light-error: #FFB4AB;
+  --color-light-on-error: #690005;
+  --color-light-error-container: #450A0A;
+  --color-light-on-error-container: #FECACA;
+  --color-light-overdue-border: #7F1D1D;
+
+  --color-light-surface: #1C1917;
+  --color-light-surface-container-lowest: #141210;
+  --color-light-surface-container-low: #24201D;
+  --color-light-surface-container: #2D2824;
+  --color-light-surface-container-high: #38322D;
+  --color-light-on-surface: #F5F5F4;
+  --color-light-on-surface-variant: #D6D3D1;
+  --color-light-outline: #A8A29E;
+  --color-light-outline-variant: #44403C;
+
+  --color-success: #4ADE80;
+  --color-on-success: #052E16;
+  --color-success-container: #14532D;
+  --color-on-success-container: #DCFCE7;
+
+  --color-warning-container: #451A03;
+  --color-on-warning-container: #FDE68A;
+  --color-warning-border: #78350F;
+
+  --color-subject-math: #1E3A8A;
+  --color-on-subject-math: #DBEAFE;
+  --color-subject-science: #14532D;
+  --color-on-subject-science: #DCFCE7;
+  --color-subject-english: #581C87;
+  --color-on-subject-english: #F3E8FF;
+  --color-subject-history: #7C2D12;
+  --color-on-subject-history: #FFEDD5;
+  --color-subject-geo: #134E4A;
+  --color-on-subject-geo: #CCFBF1;
+  --color-subject-lang: #831843;
+  --color-on-subject-lang: #FCE7F3;
+  --color-subject-cs: #78350F;
+  --color-on-subject-cs: #FEF3C7;
 }
 
 html,
@@ -11,9 +185,12 @@ body {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-  background-color: #f1f5f9;
-  color: #0f172a;
+  font-family: var(--font-body);
+  background-color: var(--color-light-surface-container-low);
+  color: var(--color-light-on-surface);
+  transition: background-color 320ms var(--ease-spring), color 320ms var(--ease-spring);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Prevent iOS zoom on focus while keeping inputs readable */
@@ -23,24 +200,203 @@ textarea {
   font-size: 16px;
 }
 
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-@keyframes slide-up {
+/* ─── Silky GPU-Composited Choreography ─── */
+@keyframes card-enter {
   from {
-    transform: translateY(100%);
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
   }
   to {
-    transform: translateY(0);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
-.animate-slide-up {
-  animation: slide-up 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+@keyframes view-switch {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes check-pop {
+  0% {
+    transform: scale(0.72);
+  }
+  55% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes sheet-down {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.97);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@layer components {
+  .animate-card-enter {
+    animation: card-enter 340ms var(--ease-spring) backwards;
+    animation-delay: calc(min(var(--stagger, 0), 8) * 32ms);
+  }
+
+  .animate-view-switch {
+    animation: view-switch 240ms var(--ease-spring) both;
+  }
+
+  .animate-panel-in {
+    animation: panel-in 240ms var(--ease-spring) both;
+  }
+
+  .animate-check-pop {
+    animation: check-pop 280ms var(--ease-elastic);
+  }
+
+  .animate-check-draw path {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 0;
+    animation: check-draw 220ms var(--ease-spring) both;
+  }
+
+  .animate-backdrop-in {
+    animation: backdrop-in 220ms var(--ease-fluid) both;
+  }
+
+  .animate-backdrop-out {
+    animation: backdrop-out 180ms var(--ease-fluid) both;
+  }
+
+  .animate-sheet-up {
+    animation: sheet-up 300ms var(--ease-fluid) both;
+  }
+
+  .animate-sheet-down {
+    animation: sheet-down 180ms var(--ease-fluid) both;
+  }
+
+  .animate-toast-in {
+    animation: toast-in 260ms var(--ease-spring) both;
+  }
+
+  /* Smooth CSS Grid row collapse/expand (placed in @layer components so Tailwind display utilities win) */
+  .accordion-grid {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 300ms var(--ease-spring), opacity 240ms var(--ease-spring);
+  }
+
+  .accordion-grid[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .accordion-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-enter,
+  .animate-view-switch,
+  .animate-panel-in,
+  .animate-check-pop,
+  .animate-check-draw path,
+  .animate-backdrop-in,
+  .animate-backdrop-out,
+  .animate-sheet-up,
+  .animate-sheet-down,
+  .animate-toast-in {
+    animation: none !important;
+  }
+  .accordion-grid,
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
