@@ -80,10 +80,10 @@ export default function TaskCard({
   const sizeInfo = SIZE_INFO[task.size] ?? SIZE_INFO.normal;
 
   const cardClass = isOverdue
-    ? "bg-light-error-container border-[#F8286A] tg-shadow-hot"
+    ? "bg-light-error-container border-[#F8286A] hard-shadow-hot"
     : isCompleted
     ? "bg-light-surface-container-low border-light-outline opacity-75"
-    : "bg-light-surface-container-lowest border-light-outline tg-shadow";
+    : "bg-light-surface-container-lowest border-light-outline hard-shadow";
 
   const titleClass = isCompleted
     ? "line-through text-light-on-surface-variant"
@@ -104,13 +104,13 @@ export default function TaskCard({
               aria-label="Edit assignment title"
               value={draftTitle}
               onChange={(e) => setDraftTitle(e.target.value)}
-              className="flex-1 rounded-none border-2 border-light-outline bg-light-surface px-3 py-1.5 font-mono text-sm font-semibold text-light-on-surface focus:outline-3 focus:outline-tg-blue focus:outline-offset-2"
+              className="flex-1 rounded-none border-2 border-light-outline bg-light-surface px-3 py-1.5 font-mono text-sm font-semibold text-light-on-surface focus:outline-3 focus:outline-brand-blue focus:outline-offset-2"
             />
             <select
               aria-label="Edit subject"
               value={draftSubject}
               onChange={(e) => setDraftSubject(e.target.value)}
-              className="rounded-none border-2 border-light-outline bg-light-surface px-2.5 py-1.5 font-mono text-xs font-bold text-light-on-surface focus:outline-3 focus:outline-tg-blue focus:outline-offset-2"
+              className="rounded-none border-2 border-light-outline bg-light-surface px-2.5 py-1.5 font-mono text-xs font-bold text-light-on-surface focus:outline-3 focus:outline-brand-blue focus:outline-offset-2"
             >
               {SUBJECTS.map((s) => (
                 <option key={s.name} value={s.name}>
@@ -128,7 +128,7 @@ export default function TaskCard({
               placeholder="Notes (optional)"
               value={draftNotes}
               onChange={(e) => setDraftNotes(e.target.value)}
-              className="flex-1 rounded-none border-2 border-light-outline bg-light-surface px-3 py-1.5 font-mono text-xs font-medium text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:outline-3 focus:outline-tg-blue focus:outline-offset-2"
+              className="flex-1 rounded-none border-2 border-light-outline bg-light-surface px-3 py-1.5 font-mono text-xs font-medium text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:outline-3 focus:outline-brand-blue focus:outline-offset-2"
             />
             <input
               type="date"
@@ -136,13 +136,13 @@ export default function TaskCard({
               aria-label="Edit due date"
               value={draftDue}
               onChange={(e) => setDraftDue(e.target.value)}
-              className="rounded-none border-2 border-light-outline bg-light-surface px-2.5 py-1.5 font-mono text-xs font-bold text-light-on-surface tabular-nums focus:outline-3 focus:outline-tg-blue focus:outline-offset-2"
+              className="rounded-none border-2 border-light-outline bg-light-surface px-2.5 py-1.5 font-mono text-xs font-bold text-light-on-surface tabular-nums focus:outline-3 focus:outline-brand-blue focus:outline-offset-2"
             />
             <select
               aria-label="Edit effort size"
               value={draftSize}
               onChange={(e) => setDraftSize(e.target.value)}
-              className="rounded-none border-2 border-light-outline bg-light-surface px-2.5 py-1.5 font-mono text-xs font-bold text-light-on-surface focus:outline-3 focus:outline-tg-blue focus:outline-offset-2"
+              className="rounded-none border-2 border-light-outline bg-light-surface px-2.5 py-1.5 font-mono text-xs font-bold text-light-on-surface focus:outline-3 focus:outline-brand-blue focus:outline-offset-2"
             >
               {Object.entries(SIZE_INFO).map(([k, v]) => (
                 <option key={k} value={k}>
@@ -156,13 +156,13 @@ export default function TaskCard({
             <button
               type="button"
               onClick={() => setEditing(false)}
-              className="tg-btn rounded-sm bg-light-surface-container-low px-3.5 py-1.5 font-mono text-label-sm uppercase text-light-on-surface cursor-pointer"
+              className="hard-btn rounded-sm bg-light-surface-container-low px-3.5 py-1.5 font-mono text-label-sm uppercase text-light-on-surface cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="tg-btn tg-btn-lime rounded-sm px-4 py-1.5 font-mono text-label-sm uppercase cursor-pointer"
+              className="hard-btn hard-btn-lime rounded-sm px-4 py-1.5 font-mono text-label-sm uppercase cursor-pointer"
             >
               Save
             </button>
@@ -175,12 +175,10 @@ export default function TaskCard({
   return (
     <article
       style={{ "--stagger": index }}
-      className={`group/card rounded-md border-2 p-4 flex items-start gap-3 animate-card-enter transition-[transform,background-color,border-color,box-shadow,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${cardClass} ${
+      className={`group/card rounded-md border-2 p-4 flex items-start gap-3 animate-card-enter hard-card-interactive ${cardClass} ${
         removing
           ? "opacity-0 -translate-x-3 scale-[0.97] pointer-events-none"
-          : isCompleted
-          ? ""
-          : "hover:-translate-x-[1px] hover:-translate-y-[1px]"
+          : ""
       }`}
     >
       {/* Crisp square hardware checkbox with 44x44 hit target */}
@@ -196,12 +194,12 @@ export default function TaskCard({
       >
         <span
           aria-hidden="true"
-          className={`flex h-5 w-5 items-center justify-center rounded-sm border-2 transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-active:scale-90 group-focus-visible:outline-3 group-focus-visible:outline-tg-blue group-focus-visible:outline-offset-2 ${
+          className={`flex h-5 w-5 items-center justify-center rounded-sm border-2 transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-active:scale-90 group-focus-visible:outline-3 group-focus-visible:outline-brand-blue group-focus-visible:outline-offset-2 ${
             task.completed
               ? "border-light-outline bg-[#CEFF00] text-[#0A0A0A] animate-check-pop"
               : isOverdue
               ? "border-[#F8286A] bg-light-surface group-hover:bg-[#F8286A]/15"
-              : "border-light-outline bg-light-surface group-hover:border-tg-blue group-hover:bg-[#CEFF00]/30"
+              : "border-light-outline bg-light-surface group-hover:border-brand-blue group-hover:bg-[#CEFF00]/30"
           }`}
         >
           {task.completed && (
@@ -235,7 +233,7 @@ export default function TaskCard({
                 onClick={() => onFocus(task)}
                 title="Lock in focus timer"
                 aria-label={`Start focus timer for "${task.title}"`}
-                className="rounded-sm p-1.5 text-light-on-surface-variant hover:bg-[#CEFF00] hover:text-[#0A0A0A] transition-colors focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2 active:scale-90 cursor-pointer"
+                className="rounded-sm p-1.5 text-light-on-surface-variant hover:bg-[#CEFF00] hover:text-[#0A0A0A] transition-colors focus-visible:outline-3 focus-visible:outline-brand-blue focus-visible:outline-offset-2 active:scale-90 cursor-pointer"
               >
                 <svg
                   className="h-4 w-4"
@@ -258,7 +256,7 @@ export default function TaskCard({
               onClick={startEdit}
               title="Edit assignment"
               aria-label={`Edit "${task.title}"`}
-              className="rounded-sm p-1.5 text-light-on-surface-variant hover:bg-tg-blue hover:text-white transition-colors focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2 active:scale-90 cursor-pointer"
+              className="rounded-sm p-1.5 text-light-on-surface-variant hover:bg-brand-blue hover:text-white transition-colors focus-visible:outline-3 focus-visible:outline-brand-blue focus-visible:outline-offset-2 active:scale-90 cursor-pointer"
             >
               <svg
                 className="h-4 w-4"
@@ -280,7 +278,7 @@ export default function TaskCard({
               onClick={handleAnimatedDelete}
               title="Delete assignment"
               aria-label={`Delete "${task.title}"`}
-              className="rounded-sm p-1.5 text-light-on-surface-variant hover:bg-[#F8286A] hover:text-white transition-colors focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2 active:scale-90 cursor-pointer"
+              className="rounded-sm p-1.5 text-light-on-surface-variant hover:bg-[#F8286A] hover:text-white transition-colors focus-visible:outline-3 focus-visible:outline-brand-blue focus-visible:outline-offset-2 active:scale-90 cursor-pointer"
             >
               <svg
                 className="h-4 w-4"

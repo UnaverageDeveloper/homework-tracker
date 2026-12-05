@@ -9,7 +9,8 @@ export default function ProgressCard({ meta, counts }) {
   return (
     <section
       aria-label="Study progress and urgency summary"
-      className="rounded-md border-2 border-light-outline bg-light-surface-container-lowest tg-shadow overflow-hidden transition-colors duration-250"
+      className="rounded-md border-2 border-light-outline bg-light-surface-container-lowest hard-shadow overflow-hidden transition-colors duration-250 animate-panel-rise"
+      style={{ "--panel-order": 0 }}
     >
       {/* Electric Blue Telemetry Header */}
       <div className="flex items-center justify-between gap-2 bg-[#1801C5] text-white px-3.5 py-2 border-b-2 border-light-outline">

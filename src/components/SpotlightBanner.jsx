@@ -9,14 +9,14 @@ export default function SpotlightBanner({ task, onFocus }) {
   return (
     <section
       aria-label="Recommended assignment to tackle first"
-      className="rounded-md border-2 border-light-outline bg-light-surface-container-lowest tg-shadow-blue px-4 py-3 flex items-center justify-between gap-3 flex-wrap animate-panel-in"
+      className="rounded-md border-2 border-light-outline bg-light-surface-container-lowest hard-shadow-blue px-4 py-3 flex items-center justify-between gap-3 flex-wrap animate-panel-rise"
     >
       <div className="min-w-0 flex-1 flex flex-col gap-1">
         <div className="flex items-center gap-2">
           <mark className="bg-[#CEFF00] text-[#0A0A0A] px-1.5 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-[0.1em]">
             PRIORITY // NEXT UP
           </mark>
-          <span className="font-mono text-[11px] font-bold text-tg-blue uppercase">
+          <span className="font-mono text-[11px] font-bold text-brand-blue uppercase">
             {sizeInfo.label}
           </span>
         </div>
@@ -31,7 +31,7 @@ export default function SpotlightBanner({ task, onFocus }) {
       <button
         type="button"
         onClick={() => onFocus(task)}
-        className="tg-btn tg-btn-lime shrink-0 inline-flex items-center gap-1.5 rounded-sm px-3.5 py-2 font-mono text-label-sm uppercase cursor-pointer focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2"
+        className="hard-btn hard-btn-lime shrink-0 inline-flex items-center gap-1.5 rounded-sm px-3.5 py-2 font-mono text-label-sm uppercase cursor-pointer focus-visible:outline-3 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
       >
         <svg
           className="w-3.5 h-3.5"

@@ -26,11 +26,12 @@ export default function FocusTimerCard({
   return (
     <aside
       aria-label="Lock-In focus timer"
-      className={`rounded-md border-2 border-light-outline bg-light-surface-container-lowest overflow-hidden transition-all duration-250 ${
-        isRunning ? "tg-shadow-blue" : "tg-shadow"
+      className={`rounded-md border-2 border-light-outline bg-light-surface-container-lowest overflow-hidden transition-all duration-250 animate-panel-rise ${
+        isRunning ? "hard-shadow-blue" : "hard-shadow"
       }`}
+      style={{ "--panel-order": 1 }}
     >
-      {/* TechGeeks Terminal Title Bar */}
+      {/* Terminal Title Bar */}
       <div className="flex items-center justify-between gap-2 bg-[#0A0A0A] text-[#CEFF00] px-3.5 py-2 border-b-2 border-light-outline">
         <div className="flex items-center gap-2">
           <span
@@ -58,9 +59,9 @@ export default function FocusTimerCard({
                 type="button"
                 aria-pressed={active}
                 onClick={() => onSelectPreset(p.mins)}
-                className={`rounded-sm border-[1.5px] border-light-outline px-2.5 py-1 font-mono text-label-sm uppercase transition-all duration-150 focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2 active:scale-95 cursor-pointer ${
+                className={`rounded-sm border-[1.5px] border-light-outline px-2.5 py-1 font-mono text-label-sm uppercase transition-all duration-150 focus-visible:outline-3 focus-visible:outline-brand-blue focus-visible:outline-offset-2 active:scale-95 cursor-pointer ${
                   active
-                    ? "bg-tg-blue text-white tg-shadow-sm"
+                    ? "bg-brand-blue text-white hard-shadow-sm"
                     : "bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container"
                 }`}
               >
@@ -97,14 +98,14 @@ export default function FocusTimerCard({
             <button
               type="button"
               onClick={onToggle}
-              className="tg-btn tg-btn-lime rounded-sm px-4 py-2 font-mono text-label-sm uppercase cursor-pointer focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2"
+              className="hard-btn hard-btn-lime rounded-sm px-4 py-2 font-mono text-label-sm uppercase cursor-pointer focus-visible:outline-3 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
             >
               {isRunning ? "Pause" : "Start"}
             </button>
             <button
               type="button"
               onClick={onReset}
-              className="tg-btn rounded-sm bg-light-surface-container-lowest text-light-on-surface px-3 py-2 font-mono text-label-sm uppercase cursor-pointer focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2"
+              className="hard-btn rounded-sm bg-light-surface-container-lowest text-light-on-surface px-3 py-2 font-mono text-label-sm uppercase cursor-pointer focus-visible:outline-3 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
             >
               Reset
             </button>

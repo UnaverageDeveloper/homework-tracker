@@ -1,44 +1,44 @@
-// TechGeeks high-contrast hardware tag tokens
+// StudyFlow high-contrast subject badge tokens
 export const SUBJECTS = [
   {
     name: "Math",
     chip: "bg-subject-math text-on-subject-math border border-light-outline",
-    ring: "ring-tg-blue",
+    ring: "ring-brand-blue",
   },
   {
     name: "Science",
     chip: "bg-subject-science text-on-subject-science border border-light-outline",
-    ring: "ring-tg-blue",
+    ring: "ring-brand-blue",
   },
   {
     name: "English",
     chip: "bg-subject-english text-on-subject-english border border-light-outline",
-    ring: "ring-tg-blue",
+    ring: "ring-brand-blue",
   },
   {
     name: "History",
     chip: "bg-subject-history text-on-subject-history border border-light-outline",
-    ring: "ring-tg-blue",
+    ring: "ring-brand-blue",
   },
   {
     name: "Geography",
     chip: "bg-subject-geo text-on-subject-geo border border-light-outline",
-    ring: "ring-tg-blue",
+    ring: "ring-brand-blue",
   },
   {
     name: "Languages",
     chip: "bg-subject-lang text-on-subject-lang border border-light-outline",
-    ring: "ring-tg-blue",
+    ring: "ring-brand-blue",
   },
   {
     name: "Computers",
     chip: "bg-subject-cs text-on-subject-cs border border-light-outline",
-    ring: "ring-tg-blue",
+    ring: "ring-brand-blue",
   },
   {
     name: "Other",
     chip: "bg-light-surface-container text-light-on-surface border border-light-outline",
-    ring: "ring-tg-blue",
+    ring: "ring-brand-blue",
   },
 ];
 

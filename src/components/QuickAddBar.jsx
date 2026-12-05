@@ -41,9 +41,9 @@ export default function QuickAddBar({ onAdd }) {
   return (
     <section
       aria-labelledby="quick-add-heading"
-      className="hidden md:block rounded-md border-2 border-light-outline bg-light-surface-container-lowest tg-shadow overflow-hidden transition-colors duration-250"
+      className="hidden md:block rounded-md border-2 border-light-outline bg-light-surface-container-lowest hard-shadow overflow-hidden transition-colors duration-250 animate-panel-rise"
     >
-      {/* TechGeeks Header Bar */}
+      {/* Terminal Header Bar */}
       <div className="flex items-center justify-between gap-2 bg-[#0A0A0A] text-[#CEFF00] px-4 py-2 border-b-2 border-light-outline">
         <h2
           id="quick-add-heading"
@@ -69,7 +69,7 @@ export default function QuickAddBar({ onAdd }) {
               id="qa-subject"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="w-full h-[42px] rounded-none border-2 border-light-outline bg-light-surface px-2.5 font-mono text-xs font-bold text-light-on-surface transition-colors focus:outline-3 focus:outline-tg-blue focus:outline-offset-2"
+              className="w-full h-[42px] rounded-none border-2 border-light-outline bg-light-surface px-2.5 font-mono text-xs font-bold text-light-on-surface transition-colors focus:outline-3 focus:outline-brand-blue focus:outline-offset-2"
             >
               {SUBJECTS.map((s) => (
                 <option key={s.name} value={s.name}>
@@ -101,7 +101,7 @@ export default function QuickAddBar({ onAdd }) {
               className={`w-full h-[42px] rounded-none border-2 bg-light-surface px-3 font-mono text-sm font-medium text-light-on-surface placeholder:text-light-on-surface-variant/60 transition-colors focus:outline-3 focus:outline-offset-2 ${
                 error && !title.trim()
                   ? "border-light-error focus:outline-light-error"
-                  : "border-light-outline focus:outline-tg-blue"
+                  : "border-light-outline focus:outline-brand-blue"
               }`}
             />
           </div>
@@ -121,7 +121,7 @@ export default function QuickAddBar({ onAdd }) {
                 setDueDate(e.target.value);
                 if (error) setError("");
               }}
-              className="w-full h-[42px] rounded-none border-2 border-light-outline bg-light-surface px-2.5 font-mono text-xs font-bold text-light-on-surface tabular-nums transition-colors focus:outline-3 focus:outline-tg-blue focus:outline-offset-2"
+              className="w-full h-[42px] rounded-none border-2 border-light-outline bg-light-surface px-2.5 font-mono text-xs font-bold text-light-on-surface tabular-nums transition-colors focus:outline-3 focus:outline-brand-blue focus:outline-offset-2"
             />
           </div>
         </div>
@@ -141,7 +141,7 @@ export default function QuickAddBar({ onAdd }) {
               placeholder="Optional specs, pages, or repo link..."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full h-[40px] rounded-none border-2 border-light-outline bg-light-surface px-3 font-mono text-xs font-medium text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:outline-3 focus:outline-tg-blue focus:outline-offset-2"
+              className="w-full h-[40px] rounded-none border-2 border-light-outline bg-light-surface px-3 font-mono text-xs font-medium text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:outline-3 focus:outline-brand-blue focus:outline-offset-2"
             />
           </div>
         </div>
@@ -156,7 +156,7 @@ export default function QuickAddBar({ onAdd }) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setDueDate(d.value)}
-                  className={`rounded-sm border-[1.5px] border-light-outline px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition-all duration-150 focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2 active:scale-95 cursor-pointer ${
+                  className={`rounded-sm border-[1.5px] border-light-outline px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition-all duration-150 focus-visible:outline-3 focus-visible:outline-brand-blue focus-visible:outline-offset-2 active:scale-95 cursor-pointer ${
                     active
                       ? "bg-[#0A0A0A] text-[#CEFF00]"
                       : "bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container"
@@ -179,9 +179,9 @@ export default function QuickAddBar({ onAdd }) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSize(key)}
-                  className={`rounded-sm border-[1.5px] border-light-outline px-2.5 py-1 font-mono text-[11px] font-bold transition-all duration-150 focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2 active:scale-95 cursor-pointer ${
+                  className={`rounded-sm border-[1.5px] border-light-outline px-2.5 py-1 font-mono text-[11px] font-bold transition-all duration-150 focus-visible:outline-3 focus-visible:outline-brand-blue focus-visible:outline-offset-2 active:scale-95 cursor-pointer ${
                     active
-                      ? "bg-tg-blue text-white"
+                      ? "bg-brand-blue text-white"
                       : "bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container"
                   }`}
                 >
@@ -201,7 +201,7 @@ export default function QuickAddBar({ onAdd }) {
 
           <button
             type="submit"
-            className="tg-btn tg-btn-lime shrink-0 inline-flex items-center gap-1.5 rounded-sm px-4 py-2 font-mono text-label-sm uppercase cursor-pointer focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2"
+            className="hard-btn hard-btn-lime shrink-0 inline-flex items-center gap-1.5 rounded-sm px-4 py-2 font-mono text-label-sm uppercase cursor-pointer focus-visible:outline-3 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
           >
             <svg
               className="w-3.5 h-3.5"

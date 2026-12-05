@@ -70,11 +70,11 @@ export default function AddTaskSheet({ onAdd, onClose }) {
       onClick={(e) => e.target === e.currentTarget && requestClose()}
     >
       <div
-        className={`w-full max-w-md rounded-md bg-light-surface-container-lowest border-2 border-light-outline tg-shadow-blue overflow-hidden max-h-[90dvh] flex flex-col ${
+        className={`w-full max-w-md rounded-md bg-light-surface-container-lowest border-2 border-light-outline hard-shadow-blue overflow-hidden max-h-[90dvh] flex flex-col ${
           closing ? "animate-sheet-down" : "animate-sheet-up"
         }`}
       >
-        {/* TechGeeks Terminal Bar */}
+        {/* Terminal Header Bar */}
         <div className="flex items-center justify-between gap-2 bg-[#0A0A0A] text-[#CEFF00] px-3.5 py-2 border-b-2 border-light-outline">
           <span className="font-mono text-[10px] font-extrabold tracking-[0.12em] uppercase">
             New Assignment // Queue
@@ -108,7 +108,7 @@ export default function AddTaskSheet({ onAdd, onClose }) {
             >
               Add <mark className="bg-[#CEFF00] text-[#0A0A0A] px-1.5">Homework</mark>
             </h2>
-            <p className="font-mono text-[11px] font-bold uppercase text-tg-blue mt-1">
+            <p className="font-mono text-[11px] font-bold uppercase text-brand-blue mt-1">
               Log it before the bell rings.
             </p>
           </div>
@@ -139,7 +139,7 @@ export default function AddTaskSheet({ onAdd, onClose }) {
                 className={`w-full h-[42px] rounded-none border-2 bg-light-surface px-3 font-mono text-sm font-medium text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:outline-3 focus:outline-offset-2 ${
                   error && !title.trim()
                     ? "border-light-error focus:outline-light-error"
-                    : "border-light-outline focus:outline-tg-blue"
+                    : "border-light-outline focus:outline-brand-blue"
                 }`}
               />
             </div>
@@ -163,11 +163,11 @@ export default function AddTaskSheet({ onAdd, onClose }) {
                       role="radio"
                       aria-checked={isSelected}
                       onClick={() => setSubject(s.name)}
-                      className={`inline-flex items-center justify-center gap-1 rounded-sm px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition-all duration-150 focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2 active:scale-95 cursor-pointer ${
+                      className={`inline-flex items-center justify-center gap-1 rounded-sm px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition-all duration-150 focus-visible:outline-3 focus-visible:outline-brand-blue focus-visible:outline-offset-2 active:scale-95 cursor-pointer ${
                         s.chip
                       } ${
                         isSelected
-                          ? "ring-2 ring-tg-blue tg-shadow-sm"
+                          ? "ring-2 ring-brand-blue hard-shadow-sm"
                           : "opacity-80 hover:opacity-100"
                       }`}
                     >
@@ -212,7 +212,7 @@ export default function AddTaskSheet({ onAdd, onClose }) {
                         setDueDate(chip.value);
                         if (error) setError("");
                       }}
-                      className={`rounded-sm border-[1.5px] border-light-outline px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition-all duration-150 focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2 active:scale-95 cursor-pointer ${
+                      className={`rounded-sm border-[1.5px] border-light-outline px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition-all duration-150 focus-visible:outline-3 focus-visible:outline-brand-blue focus-visible:outline-offset-2 active:scale-95 cursor-pointer ${
                         isSelected
                           ? "bg-[#0A0A0A] text-[#CEFF00]"
                           : "bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container"
@@ -232,7 +232,7 @@ export default function AddTaskSheet({ onAdd, onClose }) {
                   setDueDate(e.target.value);
                   if (error) setError("");
                 }}
-                className="w-full h-[42px] rounded-none border-2 border-light-outline bg-light-surface px-3 font-mono text-sm font-bold text-light-on-surface tabular-nums focus:outline-3 focus:outline-tg-blue focus:outline-offset-2"
+                className="w-full h-[42px] rounded-none border-2 border-light-outline bg-light-surface px-3 font-mono text-sm font-bold text-light-on-surface tabular-nums focus:outline-3 focus:outline-brand-blue focus:outline-offset-2"
               />
             </div>
 
@@ -250,9 +250,9 @@ export default function AddTaskSheet({ onAdd, onClose }) {
                       type="button"
                       aria-pressed={isSelected}
                       onClick={() => setSize(key)}
-                      className={`rounded-sm border-[1.5px] border-light-outline px-2.5 py-1 font-mono text-[11px] font-bold transition-all duration-150 focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2 active:scale-95 cursor-pointer ${
+                      className={`rounded-sm border-[1.5px] border-light-outline px-2.5 py-1 font-mono text-[11px] font-bold transition-all duration-150 focus-visible:outline-3 focus-visible:outline-brand-blue focus-visible:outline-offset-2 active:scale-95 cursor-pointer ${
                         isSelected
-                          ? "bg-tg-blue text-white"
+                          ? "bg-brand-blue text-white"
                           : "bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container"
                       }`}
                     >
@@ -279,7 +279,7 @@ export default function AddTaskSheet({ onAdd, onClose }) {
                 placeholder="Pages, problem numbers, or link"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="w-full h-[42px] rounded-none border-2 border-light-outline bg-light-surface px-3 font-mono text-xs font-medium text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:outline-3 focus:outline-tg-blue focus:outline-offset-2"
+                className="w-full h-[42px] rounded-none border-2 border-light-outline bg-light-surface px-3 font-mono text-xs font-medium text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:outline-3 focus:outline-brand-blue focus:outline-offset-2"
               />
             </div>
 
@@ -291,7 +291,7 @@ export default function AddTaskSheet({ onAdd, onClose }) {
 
             <button
               type="submit"
-              className="tg-btn tg-btn-lime w-full min-h-[46px] inline-flex items-center justify-center rounded-sm px-5 py-3 font-mono text-label-lg uppercase cursor-pointer focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2"
+              className="hard-btn hard-btn-lime w-full min-h-[46px] inline-flex items-center justify-center rounded-sm px-5 py-3 font-mono text-label-lg uppercase cursor-pointer focus-visible:outline-3 focus-visible:outline-brand-blue focus-visible:outline-offset-2"
             >
               Save Assignment
             </button>

@@ -10,16 +10,24 @@ import {
 } from "./dates.js";
 import { subjectMeta } from "./subjects.js";
 import { playGentleChime, triggerConfettiBurst } from "./utils/feedback.js";
+import {
+  setSoundVolume,
+  startSoundscape,
+  stopSoundscape,
+} from "./utils/focusAudio.js";
 import AddTaskSheet from "./components/AddTaskSheet.jsx";
 import QuickAddBar from "./components/QuickAddBar.jsx";
 import TaskCard from "./components/TaskCard.jsx";
 import FocusTimerCard from "./components/FocusTimerCard.jsx";
+import FocusAudioCard from "./components/FocusAudioCard.jsx";
 import ProgressCard from "./components/ProgressCard.jsx";
 import SpotlightBanner from "./components/SpotlightBanner.jsx";
+import WeekRadarCard from "./components/WeekRadarCard.jsx";
+import ManifestoGrid from "./components/ManifestoGrid.jsx";
 
 const GROUPS = [
   { key: "overdue", title: "OVERDUE // ACTION REQUIRED", accent: "text-[#F8286A]" },
-  { key: "today", title: "TODAY // ACTIVE QUEUE", accent: "text-tg-blue" },
+  { key: "today", title: "TODAY // ACTIVE QUEUE", accent: "text-brand-blue" },
   { key: "upcoming", title: "UPCOMING // PIPELINE", accent: "text-light-on-surface-variant" },
   { key: "completed", title: "DONE // SHIPPED", accent: "text-light-on-surface-variant" },
 ];
@@ -65,9 +73,14 @@ export default function App() {
 
   const [sheetOpen, setSheetOpen] = useState(false);
   const [filter, setFilter] = useState("all");
+  const [selectedDate, setSelectedDate] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
   const [dayKey, setDayKey] = useState(todayStr);
+
+  // Focus Audio Synth
+  const [soundMode, setSoundMode] = useState("off");
+  const [soundVol, setSoundVol] = useState(0.55);
 
   // Toast with optional Undo
   const [toast, setToast] = useState(null);
@@ -93,6 +106,7 @@ export default function App() {
   useEffect(() => {
     return () => {
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      stopSoundscape();
     };
   }, []);
 
@@ -123,7 +137,7 @@ export default function App() {
   // Tab title sync and completion alert
   useEffect(() => {
     if (!timerRunning) {
-      document.title = "TECHGEEKS // Homework Tracker";
+      document.title = "StudyFlow // Homework Tracker";
       return;
     }
     if (remainingSec === 0) {
@@ -132,7 +146,7 @@ export default function App() {
       showToast("Sprint complete! Take a breather or check off your task.");
       return;
     }
-    document.title = `${formatClock(remainingSec)} • LOCK-IN | TECHGEEKS`;
+    document.title = `${formatClock(remainingSec)} • LOCK-IN | StudyFlow`;
   }, [timerRunning, remainingSec]);
 
   const counts = useMemo(() => {
@@ -184,6 +198,7 @@ export default function App() {
       if (filter === "today" && grp !== "today") return false;
       if (filter === "upcoming" && grp !== "upcoming") return false;
       if (filter === "completed" && grp !== "completed") return false;
+      if (selectedDate && t.dueDate !== selectedDate) return false;
 
       if (q) {
         const hay = `${t.subject} ${t.title} ${t.notes}`.toLowerCase();
@@ -191,7 +206,7 @@ export default function App() {
       }
       return true;
     });
-  }, [tasks, filter, searchQuery, dayKey]);
+  }, [tasks, filter, selectedDate, searchQuery, dayKey]);
 
   const groupedByDue = useMemo(() => {
     const byGroup = { overdue: [], today: [], upcoming: [], completed: [] };
@@ -227,6 +242,22 @@ export default function App() {
     entries.sort((a, b) => a.worstRank - b.worstRank);
     return entries;
   }, [filteredTasks]);
+
+  function handleSoundMode(nextMode) {
+    setSoundMode(nextMode);
+    if (nextMode === "off") {
+      stopSoundscape();
+      showToast("Focus audio muted.");
+    } else {
+      startSoundscape(nextMode, soundVol);
+      showToast(`Playing ${nextMode.toUpperCase()} focus audio.`);
+    }
+  }
+
+  function handleSoundVolume(vol) {
+    setSoundVol(vol);
+    setSoundVolume(vol);
+  }
 
   function handleAdd(title, subject, dueDate, notes, size) {
     addTask(title, subject, dueDate, notes, size);
@@ -358,14 +389,14 @@ export default function App() {
         className="fixed inset-0 w-full h-full pointer-events-none z-50 hidden"
       />
 
-      {/* TechGeeks Top Acid-Lime Ticker Strip */}
+      {/* Top Acid-Lime Announcement Ticker */}
       <div className="bg-[#0A0A0A] text-[#CEFF00] border-b-2 border-[#0A0A0A] overflow-hidden select-none">
         <div className="flex whitespace-nowrap animate-ticker py-1.5 font-mono text-[10px] sm:text-[11px] font-bold tracking-[0.12em] uppercase">
           <span className="px-4">
-            FUELING FOCUS, ONE ASSIGNMENT AT A TIME // BUILD. CHECK. REPEAT. // ZERO GATEKEEPING, ZERO LATE WORK //
+            FUELING FOCUS, ONE ASSIGNMENT AT A TIME // BUILD. CHECK. REPEAT. // ZERO MISSED DEADLINES //
           </span>
           <span className="px-4" aria-hidden="true">
-            FUELING FOCUS, ONE ASSIGNMENT AT A TIME // BUILD. CHECK. REPEAT. // ZERO GATEKEEPING, ZERO LATE WORK //
+            FUELING FOCUS, ONE ASSIGNMENT AT A TIME // BUILD. CHECK. REPEAT. // ZERO MISSED DEADLINES //
           </span>
         </div>
       </div>
@@ -373,13 +404,13 @@ export default function App() {
       {/* Responsive App Shell */}
       <div className="flex-1 w-full max-w-md md:max-w-3xl lg:max-w-5xl mx-auto md:px-6 flex flex-col relative">
         {/* Sticky Hardware Header */}
-        <header className="sticky top-0 z-20 bg-light-surface/95 backdrop-blur-md border-b-2 md:border-x-2 border-light-outline px-page-margin md:px-5 pt-3.5 pb-3 flex flex-col gap-3">
+        <header className="sticky top-0 z-20 bg-light-surface/95 backdrop-blur-md border-b-2 md:border-x-2 border-light-outline px-page-margin md:px-5 pt-3.5 pb-3 flex flex-col gap-3 animate-hero-drop">
           <div className="flex items-center justify-between gap-3 flex-wrap">
             {/* Brand Emblem + Headline */}
             <div className="flex items-center gap-3 min-w-0">
               <div
                 aria-hidden="true"
-                className="w-10 h-10 rounded-sm bg-[#1801C5] border-2 border-[#0A0A0A] tg-shadow-sm flex items-center justify-center shrink-0 -rotate-3"
+                className="w-10 h-10 rounded-sm bg-[#1801C5] border-2 border-[#0A0A0A] hard-shadow-sm flex items-center justify-center shrink-0 -rotate-3 transition-transform duration-200 hover:rotate-0"
               >
                 <svg
                   className="w-5 h-5 text-[#CEFF00]"
@@ -394,8 +425,8 @@ export default function App() {
                 </svg>
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="font-mono text-[10px] font-extrabold tracking-[0.12em] uppercase text-tg-blue">
-                  TECHGEEKS // {weekday}
+                <span className="font-mono text-[10px] font-extrabold tracking-[0.12em] uppercase text-brand-blue">
+                  STUDYFLOW // {weekday}
                 </span>
                 <h1 className="font-headline text-display-lg-mobile font-bold uppercase tracking-tight text-light-on-surface truncate">
                   {dateLine}
@@ -410,6 +441,31 @@ export default function App() {
                   {counts.open} DUE · {counts.completed} DONE
                 </span>
               </div>
+
+              {/* Study With Sound Quick Header Widget */}
+              <button
+                type="button"
+                aria-pressed={soundMode !== "off"}
+                onClick={() =>
+                  handleSoundMode(soundMode === "off" ? "brown" : "off")
+                }
+                title="Toggle ambient focus audio"
+                className={`inline-flex items-center gap-1.5 rounded-sm border-[1.5px] border-light-outline px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase transition-colors cursor-pointer ${
+                  soundMode !== "off"
+                    ? "bg-[#CEFF00] text-[#0A0A0A]"
+                    : "bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container"
+                }`}
+              >
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    soundMode !== "off"
+                      ? "bg-[#1801C5] animate-pulse"
+                      : "bg-light-on-surface-variant/50"
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>{soundMode === "off" ? "Sound" : soundMode}</span>
+              </button>
 
               <button
                 type="button"
@@ -455,7 +511,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setSheetOpen(true)}
-                className="hidden md:inline-flex tg-btn tg-btn-lime items-center gap-1.5 rounded-sm px-3.5 py-1.5 font-mono text-[11px] font-extrabold uppercase cursor-pointer"
+                className="hidden md:inline-flex hard-btn hard-btn-lime items-center gap-1.5 rounded-sm px-3.5 py-1.5 font-mono text-[11px] font-extrabold uppercase cursor-pointer"
               >
                 <svg
                   className="w-3.5 h-3.5"
@@ -475,7 +531,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* Mobile compact bar for Timer & Rank toggle */}
+          {/* Mobile compact bar for Timer, Audio & Rank drawer */}
           <div className="flex lg:hidden items-center justify-between gap-2">
             <span className="sm:hidden font-mono text-mono-sm text-light-on-surface tabular-nums uppercase">
               {counts.open} DUE · {counts.completed} DONE
@@ -493,7 +549,7 @@ export default function App() {
                 aria-hidden="true"
               />
               <span>
-                TIMER {formatClock(remainingSec)} · {meta.xp} XP
+                TOOLS · {formatClock(remainingSec)} · {meta.xp} XP
               </span>
               <svg
                 className={`w-3.5 h-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -512,8 +568,8 @@ export default function App() {
         </header>
 
         {/* Responsive Workspace Grid: Single Column Mobile -> 12-Col Bento PC */}
-        <div className="flex-1 px-page-margin md:px-0 py-5 pb-28 md:pb-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* Mobile / Tablet Smooth Accordion Drawer */}
+        <div className="flex-1 px-page-margin md:px-0 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          {/* Mobile / Tablet Smooth Accordion Tools Drawer */}
           <div className="lg:hidden">
             <div
               ref={timerSectionRef}
@@ -536,6 +592,12 @@ export default function App() {
                     setRemainingSec(presetMins * 60);
                   }}
                 />
+                <FocusAudioCard
+                  mode={soundMode}
+                  volume={soundVol}
+                  onChangeMode={handleSoundMode}
+                  onChangeVolume={handleSoundVolume}
+                />
               </div>
             </div>
           </div>
@@ -546,6 +608,13 @@ export default function App() {
 
             {/* Desktop Inline Fast-Add */}
             <QuickAddBar onAdd={handleAdd} />
+
+            {/* 7-Day Interactive Due Radar Widget */}
+            <WeekRadarCard
+              tasks={tasks}
+              selectedDate={selectedDate}
+              onSelectDate={setSelectedDate}
+            />
 
             {/* Filter, Grouping & Search Controls */}
             <section
@@ -565,7 +634,7 @@ export default function App() {
                       "bg-light-surface-container-lowest text-light-on-surface border-[1.5px] border-light-outline hover:bg-light-surface-container";
                     if (isActive) {
                       pillStyle =
-                        "bg-[#1801C5] text-white border-[1.5px] border-light-outline tg-shadow-sm";
+                        "bg-[#1801C5] text-white border-[1.5px] border-light-outline hard-shadow-sm";
                     } else if (isOverduePill) {
                       pillStyle =
                         "bg-light-error-container text-light-on-error-container border-[1.5px] border-[#F8286A] hover:bg-[#F8286A] hover:text-white";
@@ -577,7 +646,7 @@ export default function App() {
                         type="button"
                         aria-pressed={isActive}
                         onClick={() => setFilter(tab.key)}
-                        className={`shrink-0 inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 font-mono text-[11px] font-bold uppercase transition-all duration-150 focus-visible:outline-3 focus-visible:outline-tg-blue focus-visible:outline-offset-2 active:scale-95 cursor-pointer ${pillStyle}`}
+                        className={`shrink-0 inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 font-mono text-[11px] font-bold uppercase transition-all duration-150 focus-visible:outline-3 focus-visible:outline-brand-blue focus-visible:outline-offset-2 active:scale-95 cursor-pointer ${pillStyle}`}
                       >
                         <span>{tab.label}</span>
                         {tab.count > 0 && (
@@ -606,7 +675,7 @@ export default function App() {
                 >
                   <span
                     aria-hidden="true"
-                    className={`absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-[2px] bg-[#0A0A0A] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-[2px] bg-[#0A0A0A] transition-transform duration-250 ease-[cubic-bezier(0.22,1.24,0.36,1)] ${
                       meta.viewMode === "subject" ? "translate-x-full" : "translate-x-0"
                     }`}
                   />
@@ -617,7 +686,7 @@ export default function App() {
                     className={`relative z-10 px-3 py-1 font-mono text-[11px] font-bold uppercase transition-colors duration-200 cursor-pointer ${
                       meta.viewMode === "due"
                         ? "text-[#CEFF00]"
-                        : "text-light-on-surface hover:text-tg-blue"
+                        : "text-light-on-surface hover:text-brand-blue"
                     }`}
                   >
                     By Date
@@ -629,7 +698,7 @@ export default function App() {
                     className={`relative z-10 px-3 py-1 font-mono text-[11px] font-bold uppercase transition-colors duration-200 cursor-pointer ${
                       meta.viewMode === "subject"
                         ? "text-[#CEFF00]"
-                        : "text-light-on-surface hover:text-tg-blue"
+                        : "text-light-on-surface hover:text-brand-blue"
                     }`}
                   >
                     By Class
@@ -662,7 +731,7 @@ export default function App() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="SEARCH CLASS, ASSIGNMENT, OR NOTES..."
-                    className="w-full h-[40px] rounded-none border-2 border-light-outline bg-light-surface-container-lowest pl-9 pr-3 font-mono text-xs font-medium text-light-on-surface placeholder:text-light-on-surface-variant/65 focus:outline-3 focus:outline-tg-blue focus:outline-offset-2"
+                    className="w-full h-[40px] rounded-none border-2 border-light-outline bg-light-surface-container-lowest pl-9 pr-3 font-mono text-xs font-medium text-light-on-surface placeholder:text-light-on-surface-variant/65 focus:outline-3 focus:outline-brand-blue focus:outline-offset-2"
                   />
                 </div>
 
@@ -691,10 +760,10 @@ export default function App() {
             {/* Empty State or Task Feed */}
             {!hasFilteredResults ? (
               <div
-                key={`empty-${filter}-${meta.viewMode}`}
+                key={`empty-${filter}-${meta.viewMode}-${selectedDate || "any"}`}
                 className="rounded-md border-2 border-dashed border-light-outline bg-light-surface-container-lowest py-14 px-5 flex flex-col items-center justify-center text-center gap-2.5 animate-view-switch"
               >
-                <div className="w-11 h-11 rounded-sm bg-[#CEFF00] border-2 border-[#0A0A0A] tg-shadow-sm flex items-center justify-center mb-1">
+                <div className="w-11 h-11 rounded-sm bg-[#CEFF00] border-2 border-[#0A0A0A] hard-shadow-sm flex items-center justify-center mb-1">
                   <svg
                     className="w-6 h-6 text-[#0A0A0A]"
                     viewBox="0 0 24 24"
@@ -714,21 +783,30 @@ export default function App() {
                 <p className="font-mono text-xs text-light-on-surface-variant max-w-[340px]">
                   {isDatabaseEmpty
                     ? "Drop an assignment or load sample homework to test Overdue, Today, and Upcoming cards."
-                    : "Switch filter tabs or clear your search bar."}
+                    : "Switch filter tabs, clear your selected day, or reset search."}
                 </p>
                 {isDatabaseEmpty && (
                   <button
                     type="button"
                     onClick={handleLoadSample}
-                    className="tg-btn tg-btn-lime mt-2 rounded-sm px-4 py-2 font-mono text-label-sm uppercase cursor-pointer"
+                    className="hard-btn hard-btn-lime mt-2 rounded-sm px-4 py-2 font-mono text-label-sm uppercase cursor-pointer"
                   >
                     Load Sample Homework
+                  </button>
+                )}
+                {!isDatabaseEmpty && selectedDate && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedDate(null)}
+                    className="hard-btn mt-2 rounded-sm bg-light-surface-container-low px-4 py-2 font-mono text-label-sm uppercase cursor-pointer"
+                  >
+                    Show All Dates
                   </button>
                 )}
               </div>
             ) : meta.viewMode === "due" ? (
               <div
-                key={`due-${filter}`}
+                key={`due-${filter}-${selectedDate || "any"}`}
                 className="flex flex-col gap-5 animate-view-switch"
               >
                 {visibleGroups.map((g) => {
@@ -767,7 +845,7 @@ export default function App() {
             ) : (
               /* Grouped by Class / Subject */
               <div
-                key={`subject-${filter}`}
+                key={`subject-${filter}-${selectedDate || "any"}`}
                 className="flex flex-col gap-4 animate-view-switch"
               >
                 {groupedBySubject.map(({ subject, items, doneCount }) => {
@@ -777,7 +855,7 @@ export default function App() {
                     <section
                       key={subject}
                       aria-label={`${subject} assignments`}
-                      className="rounded-md border-2 border-light-outline bg-light-surface-container-lowest tg-shadow overflow-hidden"
+                      className="rounded-md border-2 border-light-outline bg-light-surface-container-lowest hard-shadow overflow-hidden"
                     >
                       <div className="flex items-center justify-between gap-2 px-4 py-2.5 bg-light-surface-container-low border-b-2 border-light-outline">
                         <span
@@ -822,7 +900,7 @@ export default function App() {
             )}
           </main>
 
-          {/* Desktop Sticky Sidebar */}
+          {/* Desktop Sticky Sidebar: Progress + Lock-In Timer + Study With Sound */}
           <div className="hidden lg:flex lg:col-span-4 lg:sticky lg:top-24 flex-col gap-4">
             <ProgressCard meta={meta} counts={counts} />
             <FocusTimerCard
@@ -839,30 +917,26 @@ export default function App() {
                 setRemainingSec(presetMins * 60);
               }}
             />
+            <FocusAudioCard
+              mode={soundMode}
+              volume={soundVol}
+              onChangeMode={handleSoundMode}
+              onChangeVolume={handleSoundVolume}
+            />
           </div>
         </div>
 
-        {/* TechGeeks Manifesto Footer Strip */}
-        <footer className="mt-auto mb-20 md:mb-6 rounded-none md:rounded-md border-2 border-[#0A0A0A] bg-[#0A0A0A] text-white px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="bg-[#CEFF00] text-[#0A0A0A] px-2 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider">
-              SHIP &gt; SCROLL
-            </span>
-            <span className="font-headline text-sm font-bold uppercase tracking-tight">
-              Build. Check. Repeat.
-            </span>
-          </div>
-          <span className="font-mono text-[10px] text-white/75 uppercase tracking-wider">
-            100% LOCALSTORAGE // ZERO TRACKING
-          </span>
-        </footer>
+        {/* 4-Card StudyFlow Manifesto Bento + Rotating Asterisk Marquee */}
+        <div className="px-page-margin md:px-0">
+          <ManifestoGrid />
+        </div>
 
         {/* Mobile Floating Bottom Dock */}
         <div className="md:hidden fixed bottom-4 left-0 right-0 z-30 flex justify-center pointer-events-none px-4">
           <button
             type="button"
             onClick={() => setSheetOpen(true)}
-            className="tg-btn tg-btn-lime pointer-events-auto inline-flex items-center justify-center gap-2 rounded-sm px-5 py-3 font-mono text-label-lg uppercase cursor-pointer"
+            className="hard-btn hard-btn-lime pointer-events-auto inline-flex items-center justify-center gap-2 rounded-sm px-5 py-3 font-mono text-label-lg uppercase cursor-pointer"
           >
             <svg
               className="w-4 h-4 shrink-0"
@@ -888,7 +962,7 @@ export default function App() {
             aria-live="polite"
             className="pointer-events-none fixed bottom-20 md:bottom-6 left-0 right-0 z-50 flex justify-center px-4"
           >
-            <div className="pointer-events-auto flex items-center gap-3 rounded-sm border-2 border-[#CEFF00] bg-[#0A0A0A] text-white px-4 py-2.5 tg-shadow-blue max-w-full animate-toast-in">
+            <div className="pointer-events-auto flex items-center gap-3 rounded-sm border-2 border-[#CEFF00] bg-[#0A0A0A] text-white px-4 py-2.5 hard-shadow-blue max-w-full animate-toast-in">
               <span className="font-mono text-xs font-bold uppercase truncate">
                 {toast.message}
               </span>
